@@ -1,7 +1,20 @@
-# 每日口语练习
+# Daily English Speaking Practice
 
-每天的内容放在 `lessons/日期.txt`。新增一天时，复制一份已有练习，以新日期命名，再把日期追加到 `lessons/index.txt`，每行一个。网页按目录中的顺序翻页。
+## Preview locally
 
-保留文件里的五个段落标题。【角色】下第一行写先开口的人（A），第二行写对方（B）。【初始对话】和【优化对话】里每行写一句台词，两段各自从 A 开始，按非空行交替分配角色。空行可以用来分段。【笔记】里每两行一条，先写英文例句，再写中文说明。
+Run `python3 -m http.server --bind 127.0.0.1` from the project folder and open <http://localhost:8000>.
 
-本地预览时，在项目目录运行 `python3 -m http.server`，打开 `http://localhost:8000`。
+## Add a lesson
+
+Copy an existing file to `lessons/YYYY-MM-DD.txt` and add its date to `lessons/index.txt`. Keep the five section headings. List speaker A first under `【角色】` and write one turn per line in each dialogue, starting with A and alternating speakers. Each note has an English example followed by a Chinese explanation.
+
+## Optimize a dialogue
+
+Put your OpenAI API key on a single line in the Git-ignored `.openai-api-key` file. Then run:
+
+```bash
+conda create -n oral -c conda-forge python=3.12 openai
+conda run -n oral python optimize_chat.py lessons/2026-11-22.txt
+```
+
+The script writes `lessons/2026-11-22.optimized.txt`. Use `--output` to choose a different file.
