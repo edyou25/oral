@@ -1,11 +1,11 @@
-【场景】
+【Scene】
 给物业打电话报修。用英语描述空调漏水的问题，并约好维修时间。
 
-【角色】
+【Roles】
 租客。空调昨晚开始漏水。周三上午你有组会，下午 3 点后在家。
 物业。问漏水从什么时候开始。周三上午有空档，下午还有一个 4 点的空档。
 
-【初始对话】
+【Original】
 Hi, is this AC reparing service?
 Yes, how can I help you?
 My AC started to leak water from last night.
@@ -18,7 +18,7 @@ Ok. See you at time. Bye.
 Bye.
 
 
-【优化对话】
+【Manual Optimize】
 Hi, is this Management Office of xxx?
 Yes, how can I help you?
 I.m living in this building. My air conditionor started dripping last night.
@@ -28,7 +28,9 @@ We have a slot at 4 p.m. Does that work for you?
 Yes, that works. How much will it cost?
 It's HKD500 for the visit and repair. If we need to replace the drain hose, 
 
-【笔记】
+【GPT Optimized】
+
+【Notes】
 confirm identity:
 Am I speaking with/to xxxx？
 is this / is that xx 也可以。

@@ -18,6 +18,7 @@
     @media (max-width: 42rem) { main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-inline: 2.75rem; } }
     @media (max-width: 24rem) { main { padding-inline: 2.25rem; } button { width: 1.85rem; } }
     section + section { border-top: 1px solid #ddd; margin-top: 1.25rem; padding-top: 1.25rem; }
+    h2 { margin: 0 0 .5rem; font-size: 1rem; }
     p { margin: 0 0 .5rem; }
     p:last-child { margin-bottom: 0; }
     .line { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); }
@@ -30,18 +31,26 @@
   <main>
     <article id="lesson">
       <p class="date"><time id="date"></time></p>
-      <section id="scenario" aria-label="AI 出题"></section>
-      <section id="draft" aria-label="初始对话" lang="en"></section>
-      <section id="revised" aria-label="优化对话" lang="en"></section>
+      <section id="scenario" aria-label="Scene and roles"></section>
+      <section id="draft" aria-label="Original" lang="en"></section>
+      <section aria-labelledby="manual-title" lang="en">
+        <h2 id="manual-title">Manual Optimize</h2>
+        <div id="manual"></div>
+      </section>
+      <section aria-labelledby="gpt-title" lang="en">
+        <h2 id="gpt-title">GPT Optimized</h2>
+        <div id="gpt"></div>
+      </section>
     </article>
-    <aside id="notes" aria-label="Note"></aside>
+    <aside id="notes" aria-label="Notes"></aside>
   </main>
   <script>
     const lesson = document.getElementById('lesson');
     const date = document.getElementById('date');
     const scenario = document.getElementById('scenario');
     const draft = document.getElementById('draft');
-    const revised = document.getElementById('revised');
+    const manual = document.getElementById('manual');
+    const gpt = document.getElementById('gpt');
     const notes = document.getElementById('notes');
     const previous = document.getElementById('previous');
     const next = document.getElementById('next');
@@ -60,7 +69,7 @@
     }
 
     function parseLesson(text) {
-      const sections = { '【场景】': [], '【角色】': [], '【初始对话】': [], '【优化对话】': [], '【笔记】': [] };
+      const sections = { '【Scene】': [], '【Roles】': [], '【Original】': [], '【Manual Optimize】': [], '【GPT Optimized】': [], '【Notes】': [] };
       let section;
       for (const line of contentLines(text)) {
         if (Object.hasOwn(sections, line)) {
@@ -68,7 +77,7 @@
         } else if (section) {
           section.push(line);
         } else {
-          throw new Error('请在正文前填写段落标题，例如【场景】。');
+          throw new Error('Start the lesson with a section heading such as 【Scene】.');
         }
       }
       return sections;
@@ -118,17 +127,20 @@
       next.disabled = currentDay === dates.length;
       scenario.textContent = '正在读取练习…';
       draft.replaceChildren();
-      revised.replaceChildren();
+      manual.replaceChildren();
+      gpt.replaceChildren();
       notes.replaceChildren();
 
       try {
         const text = await readText('lessons/' + day + '.txt', signal);
         if (signal.aborted) return;
         const parts = parseLesson(text);
-        scenario.replaceChildren(...parts['【场景】'].map(paragraph), ...parts['【角色】'].map(dialogueLine));
-        draft.replaceChildren(...parts['【初始对话】'].map(dialogueLine));
-        revised.replaceChildren(...parts['【优化对话】'].map(dialogueLine));
-        const lines = parts['【笔记】'];
+        scenario.replaceChildren(...parts['【Scene】'].map(paragraph), ...parts['【Roles】'].map(dialogueLine));
+        draft.replaceChildren(...parts['【Original】'].map(dialogueLine));
+        manual.replaceChildren(...parts['【Manual Optimize】'].map(dialogueLine));
+        const gptTurns = parts['【GPT Optimized】'];
+        gpt.replaceChildren(...(gptTurns.length ? gptTurns.map(dialogueLine) : [paragraph('No GPT version yet.')]));
+        const lines = parts['【Notes】'];
         for (let i = 0; i < lines.length; i += 2) {
           notes.append(noteLine(lines[i], lines[i + 1]));
         }
