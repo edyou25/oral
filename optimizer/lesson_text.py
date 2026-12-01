@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 
-REQUIRED_HEADINGS = {"【Scene】", "【Roles】", "【Original】", "【Manual Optimize】", "【GPT Optimized】", "【Notes】"}
+REQUIRED_HEADINGS = {"【Scene】", "【Roles】", "【Original】", "【My Revision】", "【GPT Revision】", "【Notes】"}
 HEADINGS = re.compile(
     r"^[ \t]*(" + "|".join(sorted(REQUIRED_HEADINGS | {"【Vocabulary】"})) + r")[ \t]*$",
     re.MULTILINE,
@@ -43,7 +43,7 @@ def update_lesson(source, sections, original_turns, generated):
     generated = generated.strip()
     generated_headings = list(HEADINGS.finditer(generated))
     if (
-        [heading[1] for heading in generated_headings] != ["【GPT Optimized】", "【Notes】"]
+        [heading[1] for heading in generated_headings] != ["【GPT Revision】", "【Notes】"]
         or generated_headings[0].start() != 0
     ):
         raise ValueError("The API did not return both the optimized dialogue and notes.")
@@ -68,7 +68,7 @@ def update_lesson(source, sections, original_turns, generated):
         raise ValueError("The API did not return English examples paired with Chinese explanations.")
 
     replacements = {
-        "【GPT Optimized】": "\n".join(turns),
+        "【GPT Revision】": "\n".join(turns),
     }
     heading, end = sections["【Notes】"]
     existing_notes = source[heading.end():end]

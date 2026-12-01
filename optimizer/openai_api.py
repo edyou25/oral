@@ -7,7 +7,7 @@ INSTRUCTIONS = """Rewrite the original dialogue for spoken English practice.
 Make it idiomatic, clear, and easy to say aloud. Use the scene, roles, and vocabulary as
 context when provided. Preserve the original facts, intent, speaker order,
 and number of turns. Return two sections using exactly these headings:
-【GPT Optimized】
+【GPT Revision】
 One rewritten turn per line, without speaker labels or Markdown.
 【Notes】
 Two or three notes. For each, copy an English example verbatim from the rewritten

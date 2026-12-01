@@ -18,7 +18,7 @@ Ok. See you at time. Bye.
 Bye.
 
 
-【Manual Optimize】
+【My Revision】
 Hi, is this Management Office of xxx?
 Yes, how can I help you?
 I.m living in this building. My air conditionor started dripping last night.
@@ -28,7 +28,7 @@ We have a slot at 4 p.m. Does that work for you?
 Yes, that works. How much will it cost?
 It's HKD500 for the visit and repair. If we need to replace the drain hose, 
 
-【GPT Optimized】
+【GPT Revision】
 
 【Notes】
 confirm identity:

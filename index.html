@@ -33,8 +33,8 @@
       <section id="scenario" aria-label="Scene and roles"></section>
       <section id="vocabulary" aria-label="Vocabulary" hidden></section>
       <section id="draft" aria-label="Original" lang="en"></section>
-      <section id="manual" aria-label="Manual Optimize" lang="en"></section>
-      <section id="gpt" aria-label="GPT Optimized" lang="en"></section>
+      <section id="manual" aria-label="My Revision" lang="en"></section>
+      <section id="gpt" aria-label="GPT Revision" lang="en"></section>
     </article>
     <aside id="notes" aria-label="Notes"></aside>
   </main>
@@ -64,7 +64,7 @@
     }
 
     function parseLesson(text) {
-      const sections = { '【Scene】': [], '【Roles】': [], '【Vocabulary】': [], '【Original】': [], '【Manual Optimize】': [], '【GPT Optimized】': [], '【Notes】': [] };
+      const sections = { '【Scene】': [], '【Roles】': [], '【Vocabulary】': [], '【Original】': [], '【My Revision】': [], '【GPT Revision】': [], '【Notes】': [] };
       let section;
       for (const line of contentLines(text)) {
         if (Object.hasOwn(sections, line)) {
@@ -136,8 +136,8 @@
         vocabulary.replaceChildren(...words.map(paragraph));
         vocabulary.hidden = words.length === 0;
         draft.replaceChildren(...parts['【Original】'].map(dialogueLine));
-        manual.replaceChildren(...parts['【Manual Optimize】'].map(dialogueLine));
-        const gptTurns = parts['【GPT Optimized】'];
+        manual.replaceChildren(...parts['【My Revision】'].map(dialogueLine));
+        const gptTurns = parts['【GPT Revision】'];
         gpt.replaceChildren(...(gptTurns.length ? gptTurns.map(dialogueLine) : [paragraph('No GPT version yet.')]));
         const lines = parts['【Notes】'];
         for (let i = 0; i < lines.length; i += 2) {
