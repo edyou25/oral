@@ -18,7 +18,6 @@
     @media (max-width: 42rem) { main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-inline: 2.75rem; } }
     @media (max-width: 24rem) { main { padding-inline: 2.25rem; } button { width: 1.85rem; } }
     section + section { border-top: 1px solid #ddd; margin-top: 1.25rem; padding-top: 1.25rem; }
-    h2 { margin: 0 0 .5rem; font-size: 1rem; }
     p { margin: 0 0 .5rem; }
     p:last-child { margin-bottom: 0; }
     .line { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); }
@@ -32,15 +31,10 @@
     <article id="lesson">
       <p class="date"><time id="date"></time></p>
       <section id="scenario" aria-label="Scene and roles"></section>
+      <section id="vocabulary" aria-label="Vocabulary" hidden></section>
       <section id="draft" aria-label="Original" lang="en"></section>
-      <section aria-labelledby="manual-title" lang="en">
-        <h2 id="manual-title">Manual Optimize</h2>
-        <div id="manual"></div>
-      </section>
-      <section aria-labelledby="gpt-title" lang="en">
-        <h2 id="gpt-title">GPT Optimized</h2>
-        <div id="gpt"></div>
-      </section>
+      <section id="manual" aria-label="Manual Optimize" lang="en"></section>
+      <section id="gpt" aria-label="GPT Optimized" lang="en"></section>
     </article>
     <aside id="notes" aria-label="Notes"></aside>
   </main>
@@ -48,6 +42,7 @@
     const lesson = document.getElementById('lesson');
     const date = document.getElementById('date');
     const scenario = document.getElementById('scenario');
+    const vocabulary = document.getElementById('vocabulary');
     const draft = document.getElementById('draft');
     const manual = document.getElementById('manual');
     const gpt = document.getElementById('gpt');
@@ -69,7 +64,7 @@
     }
 
     function parseLesson(text) {
-      const sections = { '【Scene】': [], '【Roles】': [], '【Original】': [], '【Manual Optimize】': [], '【GPT Optimized】': [], '【Notes】': [] };
+      const sections = { '【Scene】': [], '【Roles】': [], '【Vocabulary】': [], '【Original】': [], '【Manual Optimize】': [], '【GPT Optimized】': [], '【Notes】': [] };
       let section;
       for (const line of contentLines(text)) {
         if (Object.hasOwn(sections, line)) {
@@ -126,6 +121,7 @@
       previous.disabled = currentDay === 1;
       next.disabled = currentDay === dates.length;
       scenario.textContent = '正在读取练习…';
+      vocabulary.hidden = true;
       draft.replaceChildren();
       manual.replaceChildren();
       gpt.replaceChildren();
@@ -136,6 +132,9 @@
         if (signal.aborted) return;
         const parts = parseLesson(text);
         scenario.replaceChildren(...parts['【Scene】'].map(paragraph), ...parts['【Roles】'].map(dialogueLine));
+        const words = parts['【Vocabulary】'];
+        vocabulary.replaceChildren(...words.map(paragraph));
+        vocabulary.hidden = words.length === 0;
         draft.replaceChildren(...parts['【Original】'].map(dialogueLine));
         manual.replaceChildren(...parts['【Manual Optimize】'].map(dialogueLine));
         const gptTurns = parts['【GPT Optimized】'];

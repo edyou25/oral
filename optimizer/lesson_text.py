@@ -3,7 +3,11 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 
-HEADINGS = re.compile(r"^[ \t]*(【(?:Scene|Roles|Original|Manual Optimize|GPT Optimized|Notes)】)[ \t]*$", re.MULTILINE)
+REQUIRED_HEADINGS = {"【Scene】", "【Roles】", "【Original】", "【Manual Optimize】", "【GPT Optimized】", "【Notes】"}
+HEADINGS = re.compile(
+    r"^[ \t]*(" + "|".join(sorted(REQUIRED_HEADINGS | {"【Vocabulary】"})) + r")[ \t]*$",
+    re.MULTILINE,
+)
 
 
 def read_lesson(path):
@@ -16,15 +20,15 @@ def prepare_lesson(source):
         heading[1]: (heading, headings[index + 1].start() if index + 1 < len(headings) else len(source))
         for index, heading in enumerate(headings)
     }
-    if len(headings) != 6 or len(sections) != 6:
-        raise ValueError("Provide a lesson file with each of the six section headings.")
+    if not REQUIRED_HEADINGS.issubset(sections) or len(headings) != len(sections):
+        raise ValueError("Provide each required lesson heading once. Vocabulary is optional.")
 
     original, end = sections["【Original】"]
     dialogue = source[original.end():end].strip()
     context = [
         source[start.start():end].strip()
         for title, (start, end) in sections.items()
-        if title in {"【Scene】", "【Roles】"}
+        if title in {"【Scene】", "【Roles】", "【Vocabulary】"}
     ]
     api_input = "\n\n".join([*context, "【Original】\n" + dialogue])
 
@@ -65,8 +69,22 @@ def update_lesson(source, sections, original_turns, generated):
 
     replacements = {
         "【GPT Optimized】": "\n".join(turns),
-        "【Notes】": "\n\n".join("\n".join(pair) for pair in zip(examples, explanations)),
     }
+    heading, end = sections["【Notes】"]
+    existing_notes = source[heading.end():end]
+    existing_lines = [line.strip() for line in existing_notes.splitlines() if line.strip()]
+    seen = set(zip(existing_lines[::2], existing_lines[1::2]))
+    additions = []
+    for pair in zip(examples, explanations):
+        if pair not in seen:
+            additions.append("\n".join(pair))
+            seen.add(pair)
+    if additions:
+        note_text = "\n\n".join(additions)
+        if existing_lines:
+            note_text = existing_notes.strip("\n") + "\n\n" + note_text
+        replacements["【Notes】"] = note_text
+
     for title in reversed(sections):
         if title in replacements:
             start, end = sections[title]

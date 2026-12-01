@@ -4,7 +4,7 @@ from pathlib import Path
 
 KEY_FILE = Path(__file__).resolve().parent.parent / ".openai-api-key"
 INSTRUCTIONS = """Rewrite the original dialogue for spoken English practice.
-Make it idiomatic, clear, and easy to say aloud. Use the scene and roles as
+Make it idiomatic, clear, and easy to say aloud. Use the scene, roles, and vocabulary as
 context when provided. Preserve the original facts, intent, speaker order,
 and number of turns. Return two sections using exactly these headings:
 【GPT Optimized】

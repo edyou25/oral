@@ -1,0 +1,29 @@
+【Scene】
+中午 12:30 到 14:00、傍晚 17:30 到 19:00 会比较吵。你想中午去维港海旁跑步，下午 17:00 做力量训练。和朋友商量怎么安排。
+
+【Roles】
+你。告诉朋友什么时候会吵，以及你打算几点跑步和练力量。
+朋友。问清楚时间，帮对方想想训练后可以去哪儿。
+
+【Vocabulary】
+noisy — 吵闹的
+at noon — 中午十二点
+go for a run — 去跑步
+along Victoria Harbour — 沿着维港海旁
+lift weights — 举重，做力量训练
+build muscle — 增肌
+somewhere quiet — 安静的地方
+
+【Original】
+Hey, Shuyue. I'll tell you something. 
+What?
+My office recently is very noisy at noon and afternoon.
+Oh, sorry to hear that. How do you deal with it?
+I'll go for a run at Victoria Harbour at noon and go to the gym in the afternoon.
+Cool. You really find somewhere quirt.
+
+【Manual Optimize】
+
+【GPT Optimized】
+
+【Notes】
