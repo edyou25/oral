@@ -10,9 +10,11 @@ and number of turns. Return two sections using exactly these headings:
 【GPT Revision】
 One rewritten turn per line, without speaker labels or Markdown.
 【Notes】
-Two or three notes. For each, copy an English example verbatim from the rewritten
-dialogue, then write a short Chinese explanation on the next line. Separate
-notes with a blank line."""
+Two or three short notes. For each, copy a useful English phrase verbatim
+from the revised dialogue. On the next line, use one short Chinese sentence
+to show how the phrase expresses a specific constraint, preference, or goal
+from 【Original】, such as a time, season, or priority. Use details the speaker
+actually mentioned. Separate notes with a blank line."""
 
 
 
