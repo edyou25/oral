@@ -14,45 +14,57 @@ lift weights — 举重，做力量训练
 build muscle — 增肌
 somewhere quiet — 安静的地方
 
-【Original】
-Hey, Shuyue. I'll tell you something. 
-What?
-My office recently is very noisy at noon and afternoon.
-Oh, sorry to hear that. How do you deal with it?
-I'll go for a run at Victoria Harbour at noon and go to the gym in the afternoon.
-Cool. You really find somewhere quirt.
-
-【My Revision】
-
-【GPT Revision】
-Hey, Shuyue, you know what?
-What?
-My office gets really noisy from 12:30 to 2 in the afternoon, and again from 5:30 to 7 in the evening.
-That sounds rough. What time are you going for your run and hitting the gym?
-I'll go for a run along Victoria Harbour at noon. Then I'll lift weights at the gym at 5.
-Sounds good. Want to go somewhere quiet after the gym, like the park?
+【Demo】
+Hey, Shuyue. My office has been really noisy lately. — 哎，Shuyue，我们办公室最近特别吵。
+When does it get noisy? — 什么时候比较吵？
+From 12:30 to 2, and then again from 5:30 to 7 in the evening. — 中午十二点半到两点，傍晚五点半到七点也很吵。
+How do you deal with it? — 那你怎么办？
+I go for a run along Victoria Harbour at noon. At five, I head to the gym to lift weights. — 我中午十二点去维港海边跑步。下午五点就去健身房练力量。
+Are you trying to build muscle? — 你想增肌吗？
+Yeah. I just need somewhere quiet to go after my workout. — 对啊。就是练完以后还得找个安静的地方待会儿。
+How about the park across the street? — 去马路对面的公园怎么样？
 
 【Notes】
-I'll go for a run along Victoria Harbour at noon.
-along 表示“沿着”，适合描述跑步路线；at noon 指中午十二点。
+My office has been really noisy lately.
+用 has been 和 lately 描述最近一段时间持续出现的情况。
 
-Then I'll lift weights at the gym at 5.
-lift weights 表示“举重、做力量训练”。结合前文，at 5 指下午五点。
+From 12:30 to 2, and then again from 5:30 to 7 in the evening.
+说完第一个时段，用 and then again 接着说第二个时段。
 
-Sounds good. Want to go somewhere quiet after the gym, like the park?
-somewhere quiet 表示“安静的地方”；口语中可以用 Want to ...? 来邀请朋友。
+At five, I head to the gym to lift weights.
+head to the gym 表示“往健身房去”。后面的 to lift weights 说明去健身房的目的。
 
-Just so you know, …
-跟你说一声……
+How about the park across the street?
+用 How about 加地点来提建议。across the street 表示“在马路对面”。
 
-Guess what?
-你猜怎么着？
+【Vocabulary】
+noisy — 嘈
+at noon — 中午十二點
+go for a run — 去跑步
+along Victoria Harbour — 沿住維港海旁
+lift weights — 舉鐵
+build muscle — 增肌
+somewhere quiet — 靜啲嘅地方
 
-By the way, …
-对了，……
+【Demo】
+Hey, Shuyue. My office has been really noisy lately. — 喂，Shuyue，我哋公司最近好嘈呀。
+When does it get noisy? — 通常幾點會嘈呀？
+From 12:30 to 2, and then again from 5:30 to 7 in the evening. — 中午十二點半到兩點，跟住傍晚五點半到七點又嘈過。
+How do you deal with it? — 咁你點算呀？
+I go for a run along Victoria Harbour at noon. At five, I head to the gym to lift weights. — 我中午十二點沿住維港海旁跑步，下晝五點就去健身室舉鐵。
+Are you trying to build muscle? — 你想增肌呀？
+Yeah. I just need somewhere quiet to go after my workout. — 係呀。不過做完運動仲要搵個靜啲嘅地方坐吓。
+How about the park across the street? — 不如去對面馬路個公園吖？
 
-How's your day going?
-你今天过得怎么样？
+【Notes】
+My office has been really noisy lately.
+用 has been 同 lately 講最近呢排一直都係咁嘅情況。
 
-I had a pretty busy day.
-我今天挺忙的。
+From 12:30 to 2, and then again from 5:30 to 7 in the evening.
+講完第一段時間，可以用 and then again 接住講第二段時間。
+
+At five, I head to the gym to lift weights.
+head to the gym 即係「去健身室」。加埋 to lift weights 就講明去嗰度做咩。
+
+How about the park across the street?
+想提議去邊度，可以用 How about 加地方名。across the street 即係「喺馬路對面」。

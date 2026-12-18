@@ -3,146 +3,189 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>oral</title>
+  <title>口语练习</title>
   <style>
-    body { margin: 0; background: #fff; color: #222; font: 1rem/1.65 system-ui, sans-serif; }
-    main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.75rem; max-width: 62rem; margin: clamp(1.5rem, 6vw, 4rem) auto; padding: 0 3.25rem; }
-    .date { margin-bottom: 1rem; color: #555; font-variant-numeric: tabular-nums; }
-    aside { border-left: 1px solid #ddd; padding-left: 1rem; }
-    @media (max-width: 42rem) { aside { border-left: 0; border-top: 1px solid #ddd; padding: 1rem 0 0; } }
-    button { position: fixed; top: 50%; transform: translateY(-50%); width: 2.5rem; height: 2.75rem; border: 0; border-radius: .25rem; background: #fff; color: #222; font: 1.6rem system-ui, sans-serif; cursor: pointer; }
-    button:hover:not(:disabled), button:focus-visible { background: #eee; }
-    button:disabled { color: #767676; cursor: default; }
-    #previous { left: .25rem; }
-    #next { right: .25rem; }
-    @media (max-width: 42rem) { main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-inline: 2.75rem; } }
-    @media (max-width: 24rem) { main { padding-inline: 2.25rem; } button { width: 1.85rem; } }
-    section + section { border-top: 1px solid #ddd; margin-top: 1.25rem; padding-top: 1.25rem; }
-    p { margin: 0 0 .5rem; }
+    body { margin: 0; color: #222b30; background: #fff; font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 65rem; margin: 0 auto 3rem; padding-inline: clamp(1rem, 4vw, 3rem); }
+    header, nav, #languages { display: flex; align-items: center; gap: .35rem; }
+    header { position: sticky; top: 0; flex-wrap: wrap; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #dce3e3; background: #fff; }
+    time { font-variant-numeric: tabular-nums; font-weight: 600; }
+    button { min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: .5rem; color: #4c565b; background: none; font: inherit; cursor: pointer; }
+    button:hover:not(:disabled) { background: #f2f5f5; }
+    button:focus-visible { outline: 2px solid #11695e; outline-offset: 1px; }
+    button:disabled { color: #bcc4c6; cursor: default; }
+    nav button { width: 2.75rem; padding: 0; font-size: 1.6rem; line-height: 1; }
+    #languages button[aria-pressed="true"] { color: #075c52; background: #e3f3ef; font-weight: 650; }
+    #languages span { font-size: 1.2rem; }
+    #lesson { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; margin-top: 1.75rem; overflow-wrap: anywhere; }
+    aside { border-left: 1px solid #dce3e3; padding-left: 1.5rem; }
+    section + section { border-top: 1px solid #dce3e3; margin-top: 1.4rem; padding-top: 1.1rem; }
+    h2 { margin: 0 0 .75rem; color: #11695e; font-size: .9rem; }
+    p { margin: 0 0 .6rem; }
     p:last-child { margin-bottom: 0; }
-    .line { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); }
-    .speaker { font-weight: 650; }
+    .line { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); }
+    .speaker { color: #11695e; font-weight: 650; }
+    #vocabulary p { margin-bottom: .25rem; }
+    #demo p [lang="en"], .tip { display: block; color: #536166; font-size: .93rem; }
+    #demo p, aside p { margin-bottom: 1rem; }
+    @media (max-width: 46rem) {
+      #lesson { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-top: 1.2rem; }
+      aside { border-left: 0; border-top: 1px solid #dce3e3; padding: 1.1rem 0 0; }
+      header { padding: .6rem 0; }
+    }
+    @media (max-width: 26rem) {
+      header, nav, #languages { gap: .1rem; }
+      nav button { width: 2rem; }
+      #languages button { padding: 0 .4rem; }
+      #languages span { font-size: 1.05rem; }
+    }
+    @media (max-width: 22rem) {
+      header { font-size: .875rem; }
+      #languages button { padding: 0 .25rem; }
+    }
   </style>
 </head>
 <body>
-  <button type="button" id="previous" aria-label="上一天" title="上一天" disabled>‹</button>
-  <button type="button" id="next" aria-label="下一天" title="下一天" disabled>›</button>
   <main>
-    <article id="lesson">
-      <p class="date"><time id="date"></time></p>
-      <section id="scenario" aria-label="Scene and roles"></section>
-      <section id="vocabulary" aria-label="Vocabulary" hidden></section>
-      <section id="draft" aria-label="Original" lang="en"></section>
-      <section id="manual" aria-label="My Revision" lang="en"></section>
-      <section id="gpt" aria-label="GPT Revision" lang="en"></section>
-    </article>
-    <aside id="notes" aria-label="Notes"></aside>
+    <header>
+      <nav aria-label="练习日期">
+        <button type="button" id="previous" aria-label="上一天" disabled>‹</button>
+        <time id="date" aria-live="polite"></time>
+        <button type="button" id="next" aria-label="下一天" disabled>›</button>
+      </nav>
+      <div id="languages" role="group" aria-label="练习语言">
+        <button type="button" lang="zh-Hans" aria-pressed="true"><span aria-hidden="true">🇨🇳</span> 中文</button>
+        <button type="button" lang="yue-Hant-HK" aria-pressed="false"><span aria-hidden="true">🇭🇰</span> 粵語</button>
+      </div>
+    </header>
+    <div id="lesson">
+      <article>
+        <section id="scenario" aria-label="Scene and roles" aria-live="polite"></section>
+        <section id="vocabulary" aria-label="Vocabulary" hidden></section>
+        <section id="demo" aria-label="Demo" hidden></section>
+      </article>
+      <aside id="notes" aria-label="Notes" hidden></aside>
+    </div>
   </main>
   <script>
-    const lesson = document.getElementById('lesson');
     const date = document.getElementById('date');
-    const scenario = document.getElementById('scenario');
-    const vocabulary = document.getElementById('vocabulary');
-    const draft = document.getElementById('draft');
-    const manual = document.getElementById('manual');
-    const gpt = document.getElementById('gpt');
-    const notes = document.getElementById('notes');
     const previous = document.getElementById('previous');
     const next = document.getElementById('next');
+    const flags = document.querySelectorAll('#languages button');
+    const scenario = document.getElementById('scenario');
+    const vocabulary = document.getElementById('vocabulary');
+    const demo = document.getElementById('demo');
+    const notes = document.getElementById('notes');
     let dates = [];
-    let currentDay = 1;
+    let currentDay;
     let activeRequest;
+    let lesson;
+    let language = 0;
 
-    async function readText(path, signal) {
+    async function readLines(path, signal) {
       const response = await fetch(path, { signal });
       if (!response.ok) throw new Error('无法读取 ' + path);
-      return response.text();
+      return (await response.text()).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     }
 
-    function contentLines(text) {
-      return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-    }
-
-    function parseLesson(text) {
-      const sections = { '【Scene】': [], '【Roles】': [], '【Vocabulary】': [], '【Original】': [], '【My Revision】': [], '【GPT Revision】': [], '【Notes】': [] };
+    function parseLesson(lines) {
+      const sections = { Scene: [], Roles: [], Vocabulary: [], Demo: [], Notes: [] };
       let section;
-      for (const line of contentLines(text)) {
-        if (Object.hasOwn(sections, line)) {
-          section = sections[line];
+      for (const line of lines) {
+        const heading = line.match(/^【(.+)】$/);
+        if (heading) {
+          const name = heading[1] === 'Note' ? 'Notes' : heading[1];
+          if (!Object.hasOwn(sections, name)) throw new Error('未知标题 ' + line);
+          const limit = name === 'Scene' || name === 'Roles' ? 1 : 2;
+          if (sections[name].length === limit) throw new Error('请检查重复的标题 ' + line);
+          section = [];
+          sections[name].push(section);
         } else if (section) {
           section.push(line);
         } else {
-          throw new Error('Start the lesson with a section heading such as 【Scene】.');
+          throw new Error('请从【Scene】开始。');
         }
       }
+      if (!sections.Scene.length || !sections.Roles.length) throw new Error('缺少【Scene】或【Roles】。');
       return sections;
     }
 
-    function paragraph(text) {
-      const element = document.createElement('p');
-      element.textContent = text;
-      return element;
+    function element(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function english(text) {
+      const phrase = element('span', text);
+      phrase.lang = 'en';
+      return phrase;
     }
 
     function dialogueLine(line, index) {
-      const element = paragraph('');
-      const speaker = document.createElement('span');
-      const words = document.createElement('span');
-      element.className = 'line';
-      speaker.className = 'speaker';
-      speaker.textContent = index % 2 === 0 ? 'A' : 'B';
-      words.textContent = line;
-      element.append(speaker, words);
-      return element;
+      const [original, translation] = line.split(/ — (.*)/);
+      const words = element('span', translation || original);
+      if (translation) words.append(english(original));
+      const turn = element('p', '', 'line');
+      turn.append(element('span', index % 2 ? 'B' : 'A', 'speaker'), words);
+      return turn;
     }
 
-    function noteLine(example, tip = '') {
-      const element = paragraph('');
-      const phrase = document.createElement('span');
-      phrase.lang = 'en';
-      phrase.textContent = example;
-      element.append(phrase, ' ' + tip);
-      return element;
+    function showSection(container, rows) {
+      const title = element('h2', container.getAttribute('aria-label'));
+      title.lang = 'en';
+      container.lang = flags[language].lang;
+      container.hidden = !rows.length;
+      container.replaceChildren(title, ...rows);
+    }
+
+    function showLanguage(index) {
+      language = index;
+      flags.forEach((flag, i) => flag.setAttribute('aria-pressed', i === index));
+      if (!lesson) return;
+      const words = lesson.Vocabulary[index] || [];
+      const turns = lesson.Demo[index] || [];
+      const lines = lesson.Notes[index] || [];
+      showSection(vocabulary, words.map(line => {
+        const [word, meaning] = line.split(/ — (.*)/);
+        const row = element('p', '');
+        row.append(english(word), meaning ? ' — ' + meaning : '');
+        return row;
+      }));
+      showSection(demo, turns.map(dialogueLine));
+      const entries = [];
+      for (let i = 0; i < lines.length; i += 2) {
+        const entry = element('p', '');
+        entry.append(english(lines[i]), element('span', lines[i + 1] || '', 'tip'));
+        entries.push(entry);
+      }
+      showSection(notes, entries);
     }
 
     async function showDay() {
       activeRequest?.abort();
       activeRequest = new AbortController();
       const { signal } = activeRequest;
-      const requestedDay = Number(location.hash.slice(1));
-      currentDay = Number.isInteger(requestedDay) && requestedDay >= 1 && requestedDay <= dates.length
-        ? requestedDay
-        : 1;
-
+      const number = Number(location.hash.slice(1));
+      currentDay = Number.isInteger(number) && number >= 1 && number <= dates.length ? number : dates.length;
       const day = dates[currentDay - 1];
-      lesson.setAttribute('aria-label', '第 ' + currentDay + ' 天');
       date.dateTime = day;
       date.textContent = day;
       previous.disabled = currentDay === 1;
       next.disabled = currentDay === dates.length;
+      lesson = null;
       scenario.textContent = '正在读取练习…';
-      vocabulary.hidden = true;
-      draft.replaceChildren();
-      manual.replaceChildren();
-      gpt.replaceChildren();
-      notes.replaceChildren();
-
+      vocabulary.hidden = demo.hidden = notes.hidden = true;
       try {
-        const text = await readText('lessons/' + day + '.txt', signal);
+        const lines = await readLines('lessons/' + day + '.txt', signal);
         if (signal.aborted) return;
-        const parts = parseLesson(text);
-        scenario.replaceChildren(...parts['【Scene】'].map(paragraph), ...parts['【Roles】'].map(dialogueLine));
-        const words = parts['【Vocabulary】'];
-        vocabulary.replaceChildren(...words.map(paragraph));
-        vocabulary.hidden = words.length === 0;
-        draft.replaceChildren(...parts['【Original】'].map(dialogueLine));
-        manual.replaceChildren(...parts['【My Revision】'].map(dialogueLine));
-        const gptTurns = parts['【GPT Revision】'];
-        gpt.replaceChildren(...(gptTurns.length ? gptTurns.map(dialogueLine) : [paragraph('No GPT version yet.')]));
-        const lines = parts['【Notes】'];
-        for (let i = 0; i < lines.length; i += 2) {
-          notes.append(noteLine(lines[i], lines[i + 1]));
-        }
+        lesson = parseLesson(lines);
+        scenario.replaceChildren(
+          ...lesson.Scene[0].map(line => element('p', line)),
+          ...lesson.Roles[0].map(dialogueLine)
+        );
+        showLanguage(language);
       } catch (error) {
         if (!signal.aborted) scenario.textContent = '练习加载失败。' + error.message;
       }
@@ -150,7 +193,7 @@
 
     async function start() {
       try {
-        dates = contentLines(await readText('lessons/index.txt'));
+        dates = await readLines('lessons/index.txt');
         if (!dates.length) {
           scenario.textContent = '还没有练习。';
           return;
@@ -164,6 +207,7 @@
       }
     }
 
+    flags.forEach((flag, i) => flag.addEventListener('click', () => showLanguage(i)));
     previous.addEventListener('click', () => { location.hash = String(currentDay - 1); });
     next.addEventListener('click', () => { location.hash = String(currentDay + 1); });
     start();

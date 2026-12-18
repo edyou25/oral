@@ -1,49 +1,82 @@
 【Scene】
-给物业打电话报修。用英语描述空调漏水的问题，并约好维修时间。
+给物业打电话报修。描述空调漏水的问题，并约好维修时间。
 
 【Roles】
 租客。空调昨晚开始漏水。周三上午你有组会，下午 3 点后在家。
 物业。问漏水从什么时候开始。周三上午有空档，下午还有一个 4 点的空档。
 
-【Original】
-Hi, is this AC reparing service?
-Yes, how can I help you?
-My AC started to leak water from last night.
-Oh, maybe some rope is to old and I can help you to change it. What time do you prefer for an on-site checking? Wednesday Morning?
-Em... No, I need to go to work at morning. I can return after 3 pm. 
-OK, I think I can come to your apartment at 4pm. Is 4 pm ok for you.
-Yes. And may I ask how much will it cost?
-500 HKD for on-site checking and repairing. And maybe a little more for change some ropes. That will not cost too much.
-Ok. See you at time. Bye.
-Bye.
+【Vocabulary】
+management office — 物业管理处
+my AC is leaking — 我家空调漏水了
+drain hose — 排水管
+send someone over — 派人过来
+have a slot at four — 四点有空档
+Does that work for you? — 这个时间你方便吗？
 
-
-【My Revision】
-Hi, is this Management Office of xxx?
-Yes, how can I help you?
-I'm living in this building. My air conditionor started dripping last night.
-It might be a problem with the drain hose. Could we send someone over on Wednesday morning?
-Oh, sorry, I'll be outside that morning. I'll be home after 3 p.m.
-We have a slot at 4 p.m. Does that work for you? 
-Yes, that works. How much will it cost?
-It's HKD500 for the visit and repair. If we need to replace the drain hose, 
-
-【GPT Revision】
+【Demo】
+Hi, is this the management office? — 你好，请问是物业管理处吗？
+Yes, how can I help you? — 是的，请问有什么可以帮您？
+My AC is leaking. Could you send someone over to take a look? — 我家空调漏水了，能派人过来看看吗？
+Sure. When did it start leaking? — 可以。什么时候开始漏的？
+Last night. — 昨天晚上。
+It might be the drain hose. Would Wednesday morning work for you? — 可能是排水管出了问题。您周三上午方便吗？
+I have a meeting that morning, but I'll be home after three. — 那天上午我有个组会，下午三点以后我在家。
+We have a slot at four. Does that work for you? — 我们四点还有个空档。这个时间您方便吗？
+Four works for me. How much will it cost? — 四点可以。请问要多少钱？
+It's HK$500 for the visit and repair. Replacing the drain hose would cost extra. — 上门维修费是五百港币。如果要换排水管，得另外收费。
+That's fine. See you on Wednesday. — 没问题，周三见。
+See you then. — 到时候见。
 
 【Notes】
-confirm identity:
-Am I speaking with/to xxxx？
-is this / is that xx 也可以。
-Could I speak to xx。我找xxx。
+Am I speaking to the management office?
+打电话时可以这样确认对方身份，也可以直接问 Is this the management office?
 
-Speaking/ Yes this is。
+Could I speak to the building manager?
+想请某人接电话，可以用 Could I speak to ...? 如果接电话的人就是你要找的人，对方可以答 Speaking.
 
-小区物业：management of xxx / management office
+My AC is leaking.
+空调漏水可以用 leak。如果想强调水一滴滴往下掉，可以说 My AC is dripping.
 
-空调漏水：My AC is leaking/dripping。
+Could you send someone over to take a look?
+请物业派人上门时，用 send someone over 说明需要人过来。
 
-派人过去：send someone over
+We have a slot at four. Does that work for you?
+slot 指可以预约的时段。确认时间合适，可以回答 Four works for me.
 
-xx时间有空： have a slot at
+【Vocabulary】
+management office — 管理處
+my AC is leaking — 我部冷氣機漏水
+drain hose — 去水喉
+send someone over — 搵人上嚟
+have a slot at four — 四點有個空檔
+Does that work for you? — 呢個時間你得唔得閒？
 
-对你来说可以吗： does that work for you?
+【Demo】
+Hi, is this the management office? — 喂，你好，請問係咪管理處呀？
+Yes, how can I help you? — 係呀，有咩可以幫到你？
+My AC is leaking. Could you send someone over to take a look? — 我部冷氣機漏水呀，可唔可以搵人上嚟睇吓？
+Sure. When did it start leaking? — 可以呀，幾時開始漏㗎？
+Last night. — 尋晚開始㗎。
+It might be the drain hose. Would Wednesday morning work for you? — 可能條去水喉有問題。你星期三朝早方唔方便呀？
+I have a meeting that morning, but I'll be home after three. — 嗰朝我要開組會，下晝三點之後我就喺屋企。
+We have a slot at four. Does that work for you? — 我哋四點仲有個空檔，你嗰陣得唔得閒呀？
+Four works for me. How much will it cost? — 四點得呀。請問要幾多錢呀？
+It's HK$500 for the visit and repair. Replacing the drain hose would cost extra. — 上門維修收五百蚊，如果要換去水喉就要另外收錢。
+That's fine. See you on Wednesday. — 冇問題，星期三見。
+See you then. — 到時見。
+
+【Notes】
+Am I speaking to the management office?
+打電話想問清楚係咪管理處，亦可以直接問 Is this the management office?
+
+Could I speak to the building manager?
+想搵某個人聽電話，可以用 Could I speak to ...? 如果啱啱好係佢聽，佢可以答 Speaking.
+
+My AC is leaking.
+冷氣機漏水可以用 leak。如果啲水一滴滴咁滴落嚟，就可以話 My AC is dripping.
+
+Could you send someone over to take a look?
+想叫管理處搵人上嚟睇吓，可以用 send someone over。
+
+We have a slot at four. Does that work for you?
+slot 即係可以預約嘅時段。四點得閒嘅話，就可以答 Four works for me.
