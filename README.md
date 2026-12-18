@@ -1,16 +1,20 @@
-# 每日口语练习
+# Daily Speaking Practice
 
-在项目目录运行 `python3 -m http.server --bind 127.0.0.1`，打开 <http://127.0.0.1:8000/>。
+Run `python3 -m http.server --bind 127.0.0.1` in the project directory and open [the lessons](http://127.0.0.1:8000/).
 
-首页默认打开最新一课的英语练习。点 🇬🇧 英语或 🇭🇰 粤语，词汇、对话和笔记会一起切换，两种语言都配中文讲解。粤语默认逐字显示粤拼，取消勾选「显示粤拼」即可只看原文。
+The latest lesson opens in English. Choose 🇬🇧 English or 🇭🇰 Cantonese to switch the vocabulary, dialogue and notes together. The scene, roles and explanations stay in Chinese. Cantonese shows Jyutping above each character by default. Clear **Show Jyutping** to hide the readings.
 
-点日期两侧的箭头翻页，已选语言保持不变。用日期分享指定课程，补入更早的练习也不会改变链接。例如 `#2026-12-16` 打开当天的英语练习，`?lang=yue#2026-12-16` 打开粤语练习。原有的 `#1` 仍可打开第一课。
+Use the date arrows to move between lessons without switching languages. Share a date with `#2026-12-16` for English or `?lang=yue#2026-12-16` for Cantonese. The older `#1` link still opens the first lesson.
 
-## 添加课程
+## Voice preview
 
-复制 [12 月 18 日的课程](lessons/2026-12-18.txt) 为 `lessons/YYYY-MM-DD.txt`，再把日期按从早到晚的顺序写入 [lessons/index.txt](lessons/index.txt)，每天一行。
+Open the [voice preview](https://edyou25.github.io/oral/voices/) or [run it locally](http://127.0.0.1:8000/voices/). Choose a voice for each speaker, tap a line to replay it, or select **Play both**. The preview uses short MP3s generated in advance with [edge-tts](https://github.com/rany2/edge-tts). Playback sends no text to a speech service.
 
-场景和两个角色只写一次。接着写两组 Vocabulary、Demo 和 Notes，先英语，后粤语。暂时没有内容的部分也保留标题。`【Note】` 和 `【Notes】` 都可以。
+## Add a lesson
+
+Copy the [December 18 lesson](lessons/2026-12-18.txt) to `lessons/YYYY-MM-DD.txt`. Add the date to [lessons/index.txt](lessons/index.txt) in chronological order, one date per line.
+
+Write the scene and two roles once. Include two sets of Vocabulary, Demo and Notes, English first and Cantonese second. Keep empty headings. Both `【Note】` and `【Notes】` are supported.
 
 ```text
 【Scene】
@@ -43,6 +47,6 @@ How about a run at noon?
 「不如」用来提建议，「一齊」就是“一起”。
 ```
 
-词汇按 `词语 — 中文释义` 填写。对话只写练习语言的台词，每次发言占一行，页面自动交替标出 A、B。笔记每两行一组，先写英语或粤语例句，下一行写中文说明。
+Write each vocabulary entry as `term — Chinese meaning`. Put one turn per line in the dialogue. The page alternates A and B automatically. Each note has two lines, an example in the practice language followed by its Chinese explanation.
 
-粤语词汇、台词和笔记例句在原文后加 ` | ` 和[香港语言学学会粤拼](https://lshk.org/jyutping-scheme/)，词汇的中文释义放在粤拼后面。每个汉字对应一个音节，音节之间用空格分隔，跳过标点、阿拉伯数字和英文名。音节末尾用 1–6 标声调，依次为高平、高升、中平、低降、低升、低平。缺少粤拼、声调格式有误或字数和音节数不一致时，该行只显示原文。
+Append ` | ` and [Jyutping](https://lshk.org/jyutping-scheme/) to Cantonese terms, dialogue turns and note examples. Place the Chinese meaning after the reading. Use one space-separated syllable per Han character and a final tone digit from 1 to 6. Skip punctuation, numerals written as digits and English names. When a reading is absent, malformed or misaligned, the original text still appears.

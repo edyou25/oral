@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Voice Preview · Speaking Practice</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #222b30; background: #fff; font: 1rem/1.6 system-ui, sans-serif; }
+    main { margin: 0 auto 2rem; max-width: 64rem; padding: 1.25rem clamp(1rem, 4vw, 3rem); }
+    a { color: #11695e; text-underline-offset: .24em; }
+    h1 { margin: 1.5rem 0 .15rem; font-size: clamp(1.6rem, 4vw, 2rem); letter-spacing: -.025em; }
+    p { margin: 0; color: #536166; }
+    .samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: 1.75rem; }
+    section { border-top: 1px solid #dce3e3; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1.15rem 0 .6rem; }
+    h2 { margin: 0; font-size: 1.15rem; }
+    button { font: inherit; font-size: .875rem; font-weight: 550; color: #11695e; border: 0; background: transparent; border-radius: .55rem; min-height: 2.6rem; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #11695e; outline-offset: 3px; }
+    .both { background: #11695e; color: #fff; padding: 0 1rem; }
+    .turn { padding: .5rem 0 1.3rem; }
+    .turn + .turn { border-top: 1px solid #edf0ef; padding-top: 1rem; }
+    .line { width: 100%; padding: .35rem 0; display: grid; grid-template-columns: 1.7rem 1fr 2rem; align-items: start; color: inherit; text-align: left; font-size: 1.1rem; font-weight: 400; }
+    .line b { color: #11695e; }
+    .line span:lang(yue) { font-size: 1.2rem; }
+    .line::after { content: ''; align-self: center; justify-self: end; width: 1.85rem; height: 1.85rem; background: #11695e; clip-path: polygon(33% 20%, 84% 50%, 33% 80%); }
+    .line.playing { color: #075c52; }
+    .line.playing::after { clip-path: inset(24% round 2px); }
+    .choices { display: flex; flex-wrap: wrap; margin: .5rem 0 0 1.7rem; gap: .25rem; }
+    .choices button { color: #536166; padding: 0 .65rem; }
+    .choices [aria-pressed="true"] { background: #e3f3ef; color: #075c52; }
+    @media (hover: hover) {
+      .line:hover { color: #11695e; }
+      .both:hover { background: #075c52; }
+      .choices button:hover { background: #f1f6f5; }
+    }
+    @media (max-width: 50rem) {
+      main { max-width: 36rem; }
+      .samples { grid-template-columns: 1fr; gap: .75rem; }
+      .choices button { padding-inline: .45rem; }
+    }
+    @media (max-width: 23rem) {
+      .choices { margin-left: 0; }
+      .choices button { font-size: .8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../">← Lessons</a>
+    <h1>Voice preview</h1>
+    <p>Choose a voice to hear it. Tap a line to replay it.</p>
+    <div class="samples">
+      <section>
+        <header>
+          <h2>Cantonese</h2>
+          <button class="both">Play both</button>
+        </header>
+        <div class="turn">
+          <button class="line"><b>A</b><span lang="yue-Hant-HK">早晨！今日咁早嘅？你返工定係返學呀？</span></button>
+          <div class="choices" role="group" aria-label="Cantonese speaker A">
+            <button data-src="hiumaan-a.mp3" aria-pressed="true">HiuMaan</button>
+            <button data-src="hiugaai-a.mp3" aria-pressed="false">HiuGaai</button>
+            <button data-src="wanlung-a.mp3" aria-pressed="false">WanLung</button>
+          </div>
+        </div>
+        <div class="turn">
+          <button class="line"><b>B</b><span lang="yue-Hant-HK">我返學呀。諗住早啲出門，順便食個早餐。</span></button>
+          <div class="choices" role="group" aria-label="Cantonese speaker B">
+            <button data-src="wanlung-b.mp3" aria-pressed="true">WanLung</button>
+            <button data-src="hiumaan-b.mp3" aria-pressed="false">HiuMaan</button>
+            <button data-src="hiugaai-b.mp3" aria-pressed="false">HiuGaai</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <header>
+          <h2>English</h2>
+          <button class="both">Play both</button>
+        </header>
+        <div class="turn">
+          <button class="line"><b>A</b><span>Morning! You're up early. Are you off to work or heading to campus?</span></button>
+          <div class="choices" role="group" aria-label="English speaker A">
+            <button data-src="hollie-a.mp3" aria-pressed="true">Hollie · UK</button>
+            <button data-src="ava-a.mp3" aria-pressed="false">Ava · US</button>
+          </div>
+        </div>
+        <div class="turn">
+          <button class="line"><b>B</b><span>I'm heading to campus. I thought I'd grab some breakfast on the way.</span></button>
+          <div class="choices" role="group" aria-label="English speaker B">
+            <button data-src="oliver-b.mp3" aria-pressed="true">Oliver · UK</button>
+            <button data-src="andrew-b.mp3" aria-pressed="false">Andrew · US</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p role="status"></p>
+  </main>
+  <script>
+    const player = new Audio();
+    const message = document.querySelector('[role="status"]');
+    const clips = new Map();
+    let active;
+    let sequence;
+    let timer;
+
+    // Warm the short clips in memory so a replay needs no network round trip.
+    if (location.protocol !== 'file:') {
+      for (const {dataset: {src}} of document.querySelectorAll('[data-src]')) {
+        fetch(src).then(response => {
+          if (!response.ok) throw new Error();
+          return response.blob();
+        }).then(blob => clips.set(src, URL.createObjectURL(blob))).catch(() => {
+          // The player can still request the original URL on demand.
+        });
+      }
+    }
+
+    function stop() {
+      clearTimeout(timer);
+      player.pause();
+      player.onended = null;
+      active?.classList.remove('playing');
+      if (sequence) sequence.textContent = 'Play both';
+      active = sequence = null;
+    }
+
+    function play(turn, next) {
+      active?.classList.remove('playing');
+      active = turn.querySelector('.line');
+      active.classList.add('playing');
+      const src = turn.querySelector('[aria-pressed="true"]').dataset.src;
+      player.src = clips.get(src) || src;
+      player.onended = () => {
+        if (next) timer = setTimeout(() => play(next), 230);
+        else stop();
+      };
+      message.textContent = '';
+      player.play().catch(error => {
+        if (error.name === 'AbortError') return;
+        stop();
+        message.textContent = 'Could not play this clip. Tap the line to try again.';
+      });
+    }
+
+    document.querySelector('.samples').addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const wasPlaying = button === active || button === sequence;
+      stop();
+      if (wasPlaying) return;
+      if (button.matches('.both')) {
+        sequence = button;
+        sequence.textContent = 'Stop';
+        const [first, second] = button.closest('section').querySelectorAll('.turn');
+        play(first, second);
+        return;
+      }
+      const turn = button.closest('.turn');
+      if (button.dataset.src) {
+        turn.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', 'true');
+      }
+      play(turn);
+    });
+    window.addEventListener('pagehide', stop);
+  </script>
+</body>
+</html>
