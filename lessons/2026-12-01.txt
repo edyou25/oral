@@ -15,14 +15,14 @@ build muscle — 增肌
 somewhere quiet — 安静的地方
 
 【Demo】
-Hey, Shuyue. My office has been really noisy lately. — 哎，Shuyue，我们办公室最近特别吵。
-When does it get noisy? — 什么时候比较吵？
-From 12:30 to 2, and then again from 5:30 to 7 in the evening. — 中午十二点半到两点，傍晚五点半到七点也很吵。
-How do you deal with it? — 那你怎么办？
-I go for a run along Victoria Harbour at noon. At five, I head to the gym to lift weights. — 我中午十二点去维港海边跑步。下午五点就去健身房练力量。
-Are you trying to build muscle? — 你想增肌吗？
-Yeah. I just need somewhere quiet to go after my workout. — 对啊。就是练完以后还得找个安静的地方待会儿。
-How about the park across the street? — 去马路对面的公园怎么样？
+Hey, Shuyue. My office has been really noisy lately.
+When does it get noisy?
+From 12:30 to 2, and then again from 5:30 to 7 in the evening.
+How do you deal with it?
+I go for a run along Victoria Harbour at noon. At five, I head to the gym to lift weights.
+Are you trying to build muscle?
+Yeah. I just need somewhere quiet to go after my workout.
+How about the park across the street?
 
 【Notes】
 My office has been really noisy lately.
@@ -38,33 +38,37 @@ How about the park across the street?
 用 How about 加地点来提建议。across the street 表示“在马路对面”。
 
 【Vocabulary】
-noisy — 嘈
-at noon — 中午十二點
-go for a run — 去跑步
-along Victoria Harbour — 沿住維港海旁
-lift weights — 舉鐵
-build muscle — 增肌
-somewhere quiet — 靜啲嘅地方
+最近好嘈 — 最近很吵
+幾點 — 几点
+跟住 — 接着，然后
+點算 — 怎么办
+沿住海旁跑步 — 沿着海边跑步
+舉鐵 — 举重，做力量训练
+靜啲嘅地方 — 安静一点的地方
+對面馬路 — 马路对面
 
 【Demo】
-Hey, Shuyue. My office has been really noisy lately. — 喂，Shuyue，我哋公司最近好嘈呀。
-When does it get noisy? — 通常幾點會嘈呀？
-From 12:30 to 2, and then again from 5:30 to 7 in the evening. — 中午十二點半到兩點，跟住傍晚五點半到七點又嘈過。
-How do you deal with it? — 咁你點算呀？
-I go for a run along Victoria Harbour at noon. At five, I head to the gym to lift weights. — 我中午十二點沿住維港海旁跑步，下晝五點就去健身室舉鐵。
-Are you trying to build muscle? — 你想增肌呀？
-Yeah. I just need somewhere quiet to go after my workout. — 係呀。不過做完運動仲要搵個靜啲嘅地方坐吓。
-How about the park across the street? — 不如去對面馬路個公園吖？
+喂，Shuyue，我哋公司最近好嘈呀。
+通常幾點會嘈呀？
+中午十二點半到兩點，跟住傍晚五點半到七點又開始嘈。
+咁你點算呀？
+我中午十二點沿住維港海旁跑步，下晝五點就去健身室舉鐵。
+你想增肌呀？
+係呀。不過做完運動仲要搵個靜啲嘅地方坐吓。
+不如去對面馬路個公園吖？
 
 【Notes】
-My office has been really noisy lately.
-用 has been 同 lately 講最近呢排一直都係咁嘅情況。
+我哋公司最近好嘈呀。
+「我哋」是“我们”。「好」放在形容词前可以表示“很”，「好嘈」就是“很吵”。
 
-From 12:30 to 2, and then again from 5:30 to 7 in the evening.
-講完第一段時間，可以用 and then again 接住講第二段時間。
+通常幾點會嘈呀？
+「幾點」用来问具体的钟点。想问得宽泛一些，可以用「幾時」，也就是“什么时候”。
 
-At five, I head to the gym to lift weights.
-head to the gym 即係「去健身室」。加埋 to lift weights 就講明去嗰度做咩。
+咁你點算呀？
+「咁」承接上文，意思是“那”。朋友刚说完烦心事，可以这样问他打算怎么办。
 
-How about the park across the street?
-想提議去邊度，可以用 How about 加地方名。across the street 即係「喺馬路對面」。
+做完運動仲要搵個靜啲嘅地方坐吓。
+「仲要」是“还要”。「靜啲」表示“安静一点”，后面加「嘅」来修饰「地方」。
+
+不如去對面馬路個公園吖？
+「不如」引出建议。「對面馬路個公園」就是马路对面的那个公园。

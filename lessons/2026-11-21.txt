@@ -14,18 +14,18 @@ have a slot at four — 四点有空档
 Does that work for you? — 这个时间你方便吗？
 
 【Demo】
-Hi, is this the management office? — 你好，请问是物业管理处吗？
-Yes, how can I help you? — 是的，请问有什么可以帮您？
-My AC is leaking. Could you send someone over to take a look? — 我家空调漏水了，能派人过来看看吗？
-Sure. When did it start leaking? — 可以。什么时候开始漏的？
-Last night. — 昨天晚上。
-It might be the drain hose. Would Wednesday morning work for you? — 可能是排水管出了问题。您周三上午方便吗？
-I have a meeting that morning, but I'll be home after three. — 那天上午我有个组会，下午三点以后我在家。
-We have a slot at four. Does that work for you? — 我们四点还有个空档。这个时间您方便吗？
-Four works for me. How much will it cost? — 四点可以。请问要多少钱？
-It's HK$500 for the visit and repair. Replacing the drain hose would cost extra. — 上门维修费是五百港币。如果要换排水管，得另外收费。
-That's fine. See you on Wednesday. — 没问题，周三见。
-See you then. — 到时候见。
+Hi, is this the management office?
+Yes, how can I help you?
+My AC is leaking. Could you send someone over to take a look?
+Sure. When did it start leaking?
+Last night.
+It might be the drain hose. Would Wednesday morning work for you?
+I have a meeting that morning, but I'll be home after three.
+We have a slot at four. Does that work for you?
+Four works for me. How much will it cost?
+It's HK$500 for the visit and repair. Replacing the drain hose would cost extra.
+That's fine. See you on Wednesday.
+See you then.
 
 【Notes】
 Am I speaking to the management office?
@@ -44,39 +44,44 @@ We have a slot at four. Does that work for you?
 slot 指可以预约的时段。确认时间合适，可以回答 Four works for me.
 
 【Vocabulary】
-management office — 管理處
-my AC is leaking — 我部冷氣機漏水
-drain hose — 去水喉
-send someone over — 搵人上嚟
-have a slot at four — 四點有個空檔
-Does that work for you? — 呢個時間你得唔得閒？
+管理處 — 物业管理处
+冷氣機 — 空调
+尋晚 — 昨天晚上
+去水喉 — 排水管
+搵人上嚟睇吓 — 找人上来看看
+朝早 — 早上
+得唔得閒 — 有没有空
+另外收錢 — 另外收费
 
 【Demo】
-Hi, is this the management office? — 喂，你好，請問係咪管理處呀？
-Yes, how can I help you? — 係呀，有咩可以幫到你？
-My AC is leaking. Could you send someone over to take a look? — 我部冷氣機漏水呀，可唔可以搵人上嚟睇吓？
-Sure. When did it start leaking? — 可以呀，幾時開始漏㗎？
-Last night. — 尋晚開始㗎。
-It might be the drain hose. Would Wednesday morning work for you? — 可能條去水喉有問題。你星期三朝早方唔方便呀？
-I have a meeting that morning, but I'll be home after three. — 嗰朝我要開組會，下晝三點之後我就喺屋企。
-We have a slot at four. Does that work for you? — 我哋四點仲有個空檔，你嗰陣得唔得閒呀？
-Four works for me. How much will it cost? — 四點得呀。請問要幾多錢呀？
-It's HK$500 for the visit and repair. Replacing the drain hose would cost extra. — 上門維修收五百蚊，如果要換去水喉就要另外收錢。
-That's fine. See you on Wednesday. — 冇問題，星期三見。
-See you then. — 到時見。
+喂，你好，請問係咪管理處呀？
+係呀，有咩可以幫到你？
+我部冷氣機漏水呀，可唔可以搵人上嚟睇吓？
+可以呀，幾時開始漏㗎？
+尋晚開始㗎。
+可能條去水喉有問題。你星期三朝早方唔方便呀？
+嗰朝我要開組會，下晝三點之後我就喺屋企。
+我哋四點仲有個空檔，你嗰陣得唔得閒呀？
+四點得呀。請問要幾多錢呀？
+上門維修收五百蚊，如果要換去水喉就要另外收錢。
+冇問題，星期三見。
+到時見。
 
 【Notes】
-Am I speaking to the management office?
-打電話想問清楚係咪管理處，亦可以直接問 Is this the management office?
+請問係咪管理處呀？
+打电话时用「係咪」确认对方身份，相当于“是不是”。
 
-Could I speak to the building manager?
-想搵某個人聽電話，可以用 Could I speak to ...? 如果啱啱好係佢聽，佢可以答 Speaking.
+我部冷氣機漏水呀。
+「部」是机器常用的量词。「我部冷氣機」就是“我的空调”，口语里可以省去「嘅」。
 
-My AC is leaking.
-冷氣機漏水可以用 leak。如果啲水一滴滴咁滴落嚟，就可以話 My AC is dripping.
+可唔可以搵人上嚟睇吓？
+「搵人」是找人。「上嚟」表示到说话人所在的地方来，「睇吓」是看看。
 
-Could you send someone over to take a look?
-想叫管理處搵人上嚟睇吓，可以用 send someone over。
+尋晚開始㗎。
+「尋晚」是昨晚。回答「幾時開始」时，可以直接说时间，再接「開始㗎」。
 
-We have a slot at four. Does that work for you?
-slot 即係可以預約嘅時段。四點得閒嘅話，就可以答 Four works for me.
+你嗰陣得唔得閒呀？
+「嗰陣」指刚提到的那个时间。这里是在问“你四点有没有空”。
+
+上門維修收五百蚊。
+香港口语里说价格常用「蚊」，「五百蚊」就是五百港币。

@@ -15,12 +15,12 @@ build muscle — 增肌
 somewhere quiet — 安静的地方
 
 【Demo】
-Hey, Shuyue, you know what? — 哎，Shuyue，你知道吗？
-What? — 怎么了？
-My office gets really noisy from 12:30 to 2 in the afternoon, and again from 5:30 to 7 in the evening. — 我们办公室中午十二点半到两点特别吵，傍晚五点半到七点也是。
-That sounds rough. What time are you going for your run and hitting the gym? — 那可够烦的。你打算几点去跑步，几点去健身房？
-I'll go for a run along Victoria Harbour at noon. Then I'll lift weights at the gym at 5. — 我中午十二点去维港海边跑步，下午五点再去健身房练力量。
-Sounds good. Want to go somewhere quiet after the gym, like the park? — 好啊。练完要不要找个安静的地方坐坐？去公园怎么样？
+Hey, Shuyue, you know what?
+What?
+My office gets really noisy from 12:30 to 2 in the afternoon, and again from 5:30 to 7 in the evening.
+That sounds rough. What time are you going for your run and hitting the gym?
+I'll go for a run along Victoria Harbour at noon. Then I'll lift weights at the gym at 5.
+Sounds good. Want to go somewhere quiet after the gym, like the park?
 
 【Notes】
 I'll go for a run along Victoria Harbour at noon.
@@ -48,43 +48,40 @@ I had a pretty busy day.
 我今天挺忙的。
 
 【Vocabulary】
-noisy — 嘈
-at noon — 中午十二點
-go for a run — 去跑步
-along Victoria Harbour — 沿住維港海旁
-lift weights — 舉鐵
-build muscle — 增肌
-somewhere quiet — 靜啲嘅地方
+嘈 — 吵闹
+下晝五點 — 下午五点
+諗住去跑步 — 打算去跑步
+沿住維港海旁 — 沿着维港海边
+健身室 — 健身房
+舉鐵 — 举重，做力量训练
+搵個靜啲嘅地方 — 找个安静一点的地方
 
 【Demo】
-Hey, Shuyue, you know what? — 喂，Shuyue，你知唔知呀？
-What? — 咩事呀？
-My office gets really noisy from 12:30 to 2 in the afternoon, and again from 5:30 to 7 in the evening. — 我哋公司下晝十二點半到兩點嘈到不得了，傍晚五點半到七點又係咁。
-That sounds rough. What time are you going for your run and hitting the gym? — 咁都幾煩喎。你諗住幾點去跑步，幾點去做 gym 呀？
-I'll go for a run along Victoria Harbour at noon. Then I'll lift weights at the gym at 5. — 我中午十二點沿住維港海旁跑步，下晝五點再去健身室舉鐵。
-Sounds good. Want to go somewhere quiet after the gym, like the park? — 好呀。做完 gym 不如搵個靜啲嘅地方坐吓？去公園好唔好？
+喂，Shuyue，你知唔知呀？
+咩事呀？
+我哋公司中午十二點半到兩點好嘈，傍晚五點半到七點又係咁。
+咁都幾煩喎。你諗住幾點去跑步，幾點去健身室呀？
+我中午十二點沿住維港海旁跑步，下晝五點再去健身室舉鐵。
+好呀。做完運動不如搵個靜啲嘅地方坐吓？去公園好唔好？
 
-【Note】
-I'll go for a run along Victoria Harbour at noon.
-along 即係「沿住」，講跑步路線嗰陣啱用。at noon 就係中午十二點。
+【Notes】
+喂，Shuyue，你知唔知呀？
+「知唔知」相当于“知不知道”。这样开场可以引起朋友的好奇，对方常接「咩事呀？」。
 
-Then I'll lift weights at the gym at 5.
-lift weights 即係「舉鐵」。前面講咗中午去跑步，所以呢度嘅 at 5 係指下晝五點。
+傍晚五點半到七點又係咁。
+「又係咁」是“也是这样”。前面已经说过很吵，第二个时段就不用重复「好嘈」。
 
-Sounds good. Want to go somewhere quiet after the gym, like the park?
-somewhere quiet 即係「靜啲嘅地方」。約朋友嗰陣可以用 Want to ...? 開頭。
+你諗住幾點去跑步？
+「諗住」表示“打算”。问朋友的计划时，可以用「你諗住幾點去……？」。
 
-Just so you know, …
-同你講聲……
+我中午十二點沿住維港海旁跑步。
+「沿住」表示“沿着”，后面接跑步的路线。「海旁」在香港常指海边一带。
 
-Guess what?
-你估吓？
+下晝五點再去健身室舉鐵。
+「下晝」是下午。「再去」把练力量安排在跑步之后。
 
-By the way, …
-係喎，……
+做完運動不如搵個靜啲嘅地方坐吓？
+「不如」用来提议，「坐吓」是“坐一会儿”。用在这里，语气很轻松。
 
-How's your day going?
-你今日過成點呀？
-
-I had a pretty busy day.
-我今日都幾忙呀。
+去公園好唔好？
+在建议后加「好唔好」来征求意见，意思是“去公园好不好”。

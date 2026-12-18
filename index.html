@@ -26,8 +26,8 @@
     .line { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); }
     .speaker { color: #11695e; font-weight: 650; }
     #vocabulary p { margin-bottom: .25rem; }
-    #demo p [lang="en"], .tip { display: block; color: #536166; font-size: .93rem; }
-    #demo p, aside p { margin-bottom: 1rem; }
+    .tip { display: block; color: #536166; font-size: .93rem; }
+    aside p { margin-bottom: 1rem; }
     @media (max-width: 46rem) {
       #lesson { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-top: 1.2rem; }
       aside { border-left: 0; border-top: 1px solid #dce3e3; padding: 1.1rem 0 0; }
@@ -54,8 +54,8 @@
         <button type="button" id="next" aria-label="下一天" disabled>›</button>
       </nav>
       <div id="languages" role="group" aria-label="练习语言">
-        <button type="button" lang="zh-Hans" aria-pressed="true"><span aria-hidden="true">🇨🇳</span> 中文</button>
-        <button type="button" lang="yue-Hant-HK" aria-pressed="false"><span aria-hidden="true">🇭🇰</span> 粵語</button>
+        <button type="button" data-lang="en" aria-pressed="true"><span aria-hidden="true">🇬🇧</span> 英语</button>
+        <button type="button" data-lang="yue-Hant-HK" aria-pressed="false"><span aria-hidden="true">🇭🇰</span> 粤语</button>
       </div>
     </header>
     <div id="lesson">
@@ -82,19 +82,28 @@
     let lesson;
     let language = 0;
 
-    async function readLines(path, signal) {
-      const response = await fetch(path, { signal });
+    async function readLines(name, signal) {
+      // Use a new cache key when the lesson format changes, including for the date index.
+      const path = 'lessons/' + name + '.txt?v=en-yue-1';
+      const response = await fetch(path, { signal, cache: 'no-cache' });
       if (!response.ok) throw new Error('无法读取 ' + path);
       return (await response.text()).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     }
 
     function parseLesson(lines) {
       const sections = { Scene: [], Roles: [], Vocabulary: [], Demo: [], Notes: [] };
+      const legacyTurns = [];
       let section;
       for (const line of lines) {
         const heading = line.match(/^【(.+)】$/);
         if (heading) {
           const name = heading[1] === 'Note' ? 'Notes' : heading[1];
+          // A cached lesson may still use the old English-only format.
+          if (['Original', 'My Revision', 'GPT Revision'].includes(name)) {
+            section = [];
+            legacyTurns.push(section);
+            continue;
+          }
           if (!Object.hasOwn(sections, name)) throw new Error('未知标题 ' + line);
           const limit = name === 'Scene' || name === 'Roles' ? 1 : 2;
           if (sections[name].length === limit) throw new Error('请检查重复的标题 ' + line);
@@ -107,6 +116,7 @@
         }
       }
       if (!sections.Scene.length || !sections.Roles.length) throw new Error('缺少【Scene】或【Roles】。');
+      if (!sections.Demo.length) sections.Demo.push(legacyTurns.reverse().find(turns => turns.length) || []);
       return sections;
     }
 
@@ -117,25 +127,22 @@
       return node;
     }
 
-    function english(text) {
-      const phrase = element('span', text);
-      phrase.lang = 'en';
+    function chinese(text, className) {
+      const phrase = element('span', text, className);
+      phrase.lang = 'zh-Hans';
       return phrase;
     }
 
     function dialogueLine(line, index) {
-      const [original, translation] = line.split(/ — (.*)/);
-      const words = element('span', translation || original);
-      if (translation) words.append(english(original));
       const turn = element('p', '', 'line');
-      turn.append(element('span', index % 2 ? 'B' : 'A', 'speaker'), words);
+      turn.append(element('span', index % 2 ? 'B' : 'A', 'speaker'), element('span', line));
       return turn;
     }
 
     function showSection(container, rows) {
       const title = element('h2', container.getAttribute('aria-label'));
       title.lang = 'en';
-      container.lang = flags[language].lang;
+      container.lang = flags[language].dataset.lang;
       container.hidden = !rows.length;
       container.replaceChildren(title, ...rows);
     }
@@ -149,15 +156,19 @@
       const lines = lesson.Notes[index] || [];
       showSection(vocabulary, words.map(line => {
         const [word, meaning] = line.split(/ — (.*)/);
-        const row = element('p', '');
-        row.append(english(word), meaning ? ' — ' + meaning : '');
+        const row = element('p', word);
+        if (meaning) row.append(chinese(' — ' + meaning));
         return row;
       }));
-      showSection(demo, turns.map(dialogueLine));
+      const dialogue = turns.map(dialogueLine);
+      if (!turns.length && !words.length && !lines.length) {
+        dialogue.push(chinese(index === 0 ? '这节课暂无英语练习。' : '这节课暂无粤语练习。'));
+      }
+      showSection(demo, dialogue);
       const entries = [];
       for (let i = 0; i < lines.length; i += 2) {
-        const entry = element('p', '');
-        entry.append(english(lines[i]), element('span', lines[i + 1] || '', 'tip'));
+        const entry = element('p', lines[i]);
+        if (lines[i + 1]) entry.append(chinese(lines[i + 1], 'tip'));
         entries.push(entry);
       }
       showSection(notes, entries);
@@ -178,7 +189,7 @@
       scenario.textContent = '正在读取练习…';
       vocabulary.hidden = demo.hidden = notes.hidden = true;
       try {
-        const lines = await readLines('lessons/' + day + '.txt', signal);
+        const lines = await readLines(day, signal);
         if (signal.aborted) return;
         lesson = parseLesson(lines);
         scenario.replaceChildren(
@@ -193,7 +204,7 @@
 
     async function start() {
       try {
-        dates = await readLines('lessons/index.txt');
+        dates = await readLines('index');
         if (!dates.length) {
           scenario.textContent = '还没有练习。';
           return;

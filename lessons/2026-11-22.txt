@@ -14,13 +14,13 @@ I prefer swimming in summer and hiking in winter. — 我夏天更喜欢游泳�
 Nothing is more important than my health. — 没有什么比我的健康更重要。
 
 【Demo】
-I've been getting into swimming and hiking lately. — 我最近喜欢上了游泳和徒步。
-Is that what you do in your free time outside your PhD? — 你读博之余有空就去游泳、徒步吗？
-Yeah. I prefer swimming in summer and hiking in winter. — 对。我夏天更喜欢游泳，冬天更喜欢徒步。
-Why do you switch with the seasons? — 为什么要跟着季节换运动呢？
-A swim cools me down in summer, and it's much nicer to hike when it's cool out. — 夏天游个泳能凉快一下，天凉了去爬山也舒服得多。
-How do you find the time when you're so busy? — 你平时那么忙，怎么抽得出时间？
-I make time for it. Exercise helps me sleep better, and nothing is more important than my health. — 我会特意留出时间。运动让我睡得更好，而且没什么比健康更重要。
+I've been getting into swimming and hiking lately.
+So that's what you do when you're not working on your PhD?
+Yeah. I prefer swimming in summer and hiking in winter.
+Why do you switch with the seasons?
+A swim cools me down in summer, and it's much nicer to hike when it's cool out.
+How do you find the time when you're so busy?
+I make time for it. Exercise helps me sleep better, and nothing is more important than my health.
 
 【Notes】
 I've been getting into swimming and hiking lately.
@@ -33,28 +33,36 @@ I make time for it.
 朋友问你怎么抽得出时间。用 make time 强调你会主动把运动排进日程。
 
 【Vocabulary】
-in my free time — 得閒嗰陣
-I've been getting into swimming and hiking lately. — 我最近鍾意咗游水同行山。
-go for a swim — 去游水
-go for a hike — 去行山
-I prefer swimming in summer and hiking in winter. — 我夏天鍾意游水多啲，冬天就鍾意行山多啲。
-Nothing is more important than my health. — 冇嘢緊要得過身體健康。
+得閒嗰陣 — 有空的时候
+鍾意咗 — 喜欢上了
+游水 — 游泳
+行山 — 徒步，爬山
+涼爽啲 — 凉快一点
+特登抽時間 — 特意腾出时间
+好瞓啲 — 睡得好一点
+緊要 — 重要
 
 【Demo】
-I've been getting into swimming and hiking lately. — 我最近鍾意咗游水同行山。
-Is that what you do in your free time outside your PhD? — 你讀博之餘，得閒就去游水同行山㗎？
-Yeah. I prefer swimming in summer and hiking in winter. — 係呀。我夏天鍾意游水多啲，冬天就鍾意行山多啲。
-Why do you switch with the seasons? — 點解唔同季節會做唔同運動嘅？
-A swim cools me down in summer, and it's much nicer to hike when it's cool out. — 夏天游吓水可以涼爽啲，天氣涼去行山又舒服好多。
-How do you find the time when you're so busy? — 你平時咁忙，點抽到時間呀？
-I make time for it. Exercise helps me sleep better, and nothing is more important than my health. — 我會特登抽時間㗎。做完運動好瞓啲，況且冇嘢緊要得過身體健康。
+我最近鍾意咗游水同行山。
+你讀博之餘，得閒就去游水同行山㗎？
+係呀。我夏天鍾意游水多啲，冬天就鍾意行山多啲。
+點解唔同季節會做唔同運動嘅？
+夏天游吓水可以涼爽啲，天氣涼去行山又舒服好多。
+你平時咁忙，點抽到時間呀？
+我會特登抽時間㗎。做完運動好瞓啲，況且冇嘢緊要得過身體健康。
 
 【Notes】
-I've been getting into swimming and hiking lately.
-get into 即係慢慢鍾意咗做一樣嘢。講運動可以接 swimming、hiking 呢類動名詞。
+我最近鍾意咗游水同行山。
+「鍾意咗」表示“喜欢上了”。「同」连接两个爱好，相当于“和”。
 
-A swim cools me down in summer.
-cool me down 即係「令我涼爽啲」，可以用嚟解釋點解夏天鍾意游水。
+我夏天鍾意游水多啲。
+把「多啲」放在喜欢的活动后面，表示“更喜欢”。换成「行山」就能说自己更喜欢徒步。
 
-I make time for it.
-朋友問你點抽到時間。用 make time 就係話你會特登留時間做運動。
+你平時咁忙，點抽到時間呀？
+「咁忙」是“这么忙”。「點」放在动词前问“怎么”，「抽到」强调能腾出时间。
+
+做完運動好瞓啲。
+「瞓」是睡觉，「好瞓啲」在这里指运动后睡得更好。
+
+冇嘢緊要得過身體健康。
+「冇嘢」是“没有什么”。「緊要得過」是“比……更重要”，整句强调健康最重要。
