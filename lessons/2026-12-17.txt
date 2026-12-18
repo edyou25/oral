@@ -1,0 +1,93 @@
+【Scene】
+午饭时间，学校食堂叫到 28 号。你去窗口取海南鸡饭，发现有汤却没有勺子。请工作人员给你一把勺子，顺便问清楚吃完后怎么归还餐具。
+
+【Roles】
+你。报号取餐，出示小票。礼貌地要一把勺子，问托盘和餐具该放在哪里，最后道谢。
+食堂工作人员。核对小票，递餐时提醒对方小心热汤。告诉对方出口旁有回收处，碗留在托盘上，勺子和筷子放进蓝色盒子。
+
+【Vocabulary】
+pick up my order — 取我点的餐
+order number 28 — 28 号餐
+ticket — 取餐小票
+Here you go. — 给你。
+a spoon — 一把勺子
+tray return — 托盘回收处
+by the exit — 在出口旁边
+chopsticks — 筷子
+
+【Demo】
+Hi, I'm here to pick up order number 28.
+Could I see your ticket, please?
+Sure. Here you go.
+Here's your Hainanese chicken rice. Careful, the soup's hot.
+Thanks. Could I have a spoon, please?
+Of course. Here you are.
+Thanks. Where should I take my tray when I'm done?
+There's a tray return by the exit. You can leave the bowl on the tray.
+Do the spoon and chopsticks go on the tray too?
+Please put those in the blue tub next to the trays.
+Got it. Thanks for your help!
+You're welcome. Enjoy your lunch!
+
+【Notes】
+Hi, I'm here to pick up order number 28.
+取餐时用 I'm here to pick up ... 说明来意。没有号码时，也可以说 I'm here to pick up my order.
+
+Could I see your ticket, please?
+工作人员想看你的小票。递过去时可以说 Here you go. 或 Here you are.
+
+Could I have a spoon, please?
+用 Could I have ...? 礼貌地开口要东西。想要一双筷子，可以说 Could I have a pair of chopsticks, please?
+
+Where should I take my tray when I'm done?
+这里的 when I'm done 指“等我吃完”。还没开始吃饭，也可以先问好托盘要送到哪里。
+
+Do the spoon and chopsticks go on the tray too?
+这里的 go 表示“应该放在”。想直接问某件餐具放哪儿，可以说 Where does this go?
+
+Got it. Thanks for your help!
+用 Got it 表示“明白了”，再感谢对方的指引。
+
+【Vocabulary】
+唔該 — 劳驾，麻烦你
+攞餐 — 取餐
+廿八號 — 28 号
+張單 — 那张小票
+一隻匙羹 — 一把勺子
+一對筷子 — 一双筷子
+出口隔籬 — 出口旁边
+擺喺邊度 — 放在哪里
+唔該晒 — 太谢谢你了
+
+【Demo】
+唔該，我嚟攞餐，廿八號。
+唔該畀張單我睇吓。
+好呀，畀你。
+呢個係你嘅海南雞飯。小心呀，碗湯好熱㗎。
+唔該。可唔可以畀隻匙羹我呀？
+得呀，畀你。
+唔該晒。想問吓，食完之後，個餐盤要擺喺邊度呀？
+出口隔籬有個餐具回收處。隻碗留喺個餐盤度就得㗎喇。
+咁隻匙羹同對筷子都放喺個餐盤度呀？
+唔該將匙羹同筷子放喺隔籬個藍色膠盒度。
+明白喇，唔該晒你呀！
+唔使客氣，慢慢食呀！
+
+【Notes】
+唔該，我嚟攞餐，廿八號。
+先说「唔該」引起对方注意，再说「我嚟攞餐」表明来意。「廿」表示二十，所以 28 号可以说「廿八號」。
+
+唔該畀張單我睇吓。
+「張單」指取餐小票。「畀我睇吓」就是“给我看一下”，加上「唔該」更客气。
+
+可唔可以畀隻匙羹我呀？
+「可唔可以」用来礼貌地提出请求。要一双筷子可以说「可唔可以畀對筷子我呀？」。
+
+想問吓，食完之後，個餐盤要擺喺邊度呀？
+「想問吓」相当于“请问一下”。「食完之後」是吃完以后，「擺喺邊度」是放在哪里。
+
+隻碗留喺個餐盤度就得㗎喇。
+「喺……度」表示位置。「就得㗎喇」是“这样就可以了”，意思是碗留在托盘上就行。
+
+明白喇，唔該晒你呀！
+开头的「唔該」是“劳驾”，对方帮忙后再说「唔該晒」就是道谢。听到「唔使客氣」可以理解为“不用客气”。
