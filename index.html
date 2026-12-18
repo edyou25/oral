@@ -17,13 +17,24 @@
     nav button { width: 2.75rem; padding: 0; font-size: 1.6rem; line-height: 1; }
     #languages button[aria-pressed="true"] { color: #075c52; background: #e3f3ef; font-weight: 650; }
     #languages span { font-size: 1.2rem; }
+    #pronunciation:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-top: .75rem; font-size: .9rem; }
+    #pronunciation label { display: flex; align-items: center; gap: .4rem; min-height: 2rem; cursor: pointer; }
+    #jyutping { width: 1rem; height: 1rem; margin: 0; accent-color: #11695e; }
+    #tones { display: flex; flex-wrap: wrap; gap: .15rem 1rem; color: #536166; }
+    #tones span { white-space: nowrap; }
+    #tones b, rt b { color: #087466; font-weight: 700; }
+    .annotated { line-height: 2.65rem; }
+    #demo .annotated, #notes .annotated { display: block; text-wrap: balance; }
+    ruby { ruby-align: center; ruby-overhang: none; font-size: 1.125rem; }
+    rt { font: .8rem/1.25 system-ui, sans-serif; padding-inline: .18em; color: #465960; text-align: center; }
+    #pronunciation:not([hidden]) + #lesson { margin-top: 1rem; }
     #lesson { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; margin-top: 1.75rem; overflow-wrap: anywhere; }
     aside { border-left: 1px solid #dce3e3; padding-left: 1.5rem; }
     section + section { border-top: 1px solid #dce3e3; margin-top: 1.4rem; padding-top: 1.1rem; }
     h2 { margin: 0 0 .75rem; color: #11695e; font-size: .9rem; }
     p { margin: 0 0 .6rem; }
     p:last-child { margin-bottom: 0; }
-    .line { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); }
+    .line { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: baseline; }
     .speaker { color: #11695e; font-weight: 650; }
     #vocabulary p { margin-bottom: .25rem; }
     .tip { display: block; color: #536166; font-size: .93rem; }
@@ -38,6 +49,7 @@
       nav button { width: 2rem; }
       #languages button { padding: 0 .4rem; }
       #languages span { font-size: 1.05rem; }
+      #tones { display: grid; grid-template-columns: repeat(3, auto); gap: .1rem 1.25rem; }
     }
     @media (max-width: 22rem) {
       header { font-size: .875rem; }
@@ -58,6 +70,13 @@
         <button type="button" data-lang="yue-Hant-HK" aria-pressed="false"><span aria-hidden="true">🇭🇰</span> 粤语</button>
       </div>
     </header>
+    <div id="pronunciation" hidden>
+      <label><input type="checkbox" id="jyutping" checked>显示粤拼</label>
+      <div id="tones" role="group" aria-label="粤拼六声">
+        <span><b>1</b> 高平</span><span><b>2</b> 高升</span><span><b>3</b> 中平</span>
+        <span><b>4</b> 低降</span><span><b>5</b> 低升</span><span><b>6</b> 低平</span>
+      </div>
+    </div>
     <div id="lesson">
       <article>
         <section id="scenario" aria-label="Scene and roles" aria-live="polite"></section>
@@ -72,6 +91,8 @@
     const previous = document.getElementById('previous');
     const next = document.getElementById('next');
     const flags = document.querySelectorAll('#languages button');
+    const pronunciation = document.getElementById('pronunciation');
+    const jyutping = document.getElementById('jyutping');
     const scenario = document.getElementById('scenario');
     const vocabulary = document.getElementById('vocabulary');
     const demo = document.getElementById('demo');
@@ -80,11 +101,11 @@
     let currentDay;
     let activeRequest;
     let lesson;
-    let language = 0;
+    let language;
 
     async function readLines(name, signal) {
       // Use a new cache key when the lesson format changes, including for the date index.
-      const path = 'lessons/' + name + '.txt?v=en-yue-1';
+      const path = 'lessons/' + name + '.txt?v=jyutping-1';
       const response = await fetch(path, { signal, cache: 'no-cache' });
       if (!response.ok) throw new Error('无法读取 ' + path);
       return (await response.text()).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
@@ -133,9 +154,35 @@
       return phrase;
     }
 
+    function phrase(line) {
+      if (language !== 1 || !line.includes(' | ')) return element('span', line);
+      const [text, reading] = line.split(' | ');
+      const syllables = reading.trim().split(/\s+/);
+      const han = /\p{Script=Han}/u;
+      if (!jyutping.checked || syllables.length !== Array.from(text).filter(ch => han.test(ch)).length ||
+          !syllables.every(s => /^[a-z]+[1-6]$/.test(s))) return element('span', text);
+
+      const words = element('span', '', 'annotated');
+      let index = 0;
+      for (const ch of text) {
+        if (!han.test(ch)) {
+          words.append(ch);
+          continue;
+        }
+        const sound = syllables[index++];
+        const ruby = element('ruby', ch);
+        const rt = element('rt', sound.slice(0, -1));
+        rt.lang = 'yue-Latn';
+        rt.append(element('b', sound.slice(-1)));
+        ruby.append(rt);
+        words.append(ruby);
+      }
+      return words;
+    }
+
     function dialogueLine(line, index) {
       const turn = element('p', '', 'line');
-      turn.append(element('span', index % 2 ? 'B' : 'A', 'speaker'), element('span', line));
+      turn.append(element('span', index % 2 ? 'B' : 'A', 'speaker'), phrase(line));
       return turn;
     }
 
@@ -147,27 +194,30 @@
       container.replaceChildren(title, ...rows);
     }
 
-    function showLanguage(index) {
-      language = index;
-      flags.forEach((flag, i) => flag.setAttribute('aria-pressed', i === index));
+    function showLanguage() {
+      language = new URLSearchParams(location.search).get('lang') === 'yue' ? 1 : 0;
+      flags.forEach((flag, i) => flag.setAttribute('aria-pressed', i === language));
       if (!lesson) return;
-      const words = lesson.Vocabulary[index] || [];
-      const turns = lesson.Demo[index] || [];
-      const lines = lesson.Notes[index] || [];
+      const words = lesson.Vocabulary[language] || [];
+      const turns = lesson.Demo[language] || [];
+      const lines = lesson.Notes[language] || [];
+      pronunciation.hidden = language !== 1 || ![...words, ...turns, ...lines].some(line => line.includes(' | '));
       showSection(vocabulary, words.map(line => {
         const [word, meaning] = line.split(/ — (.*)/);
-        const row = element('p', word);
+        const row = element('p', '');
+        row.append(phrase(word));
         if (meaning) row.append(chinese(' — ' + meaning));
         return row;
       }));
       const dialogue = turns.map(dialogueLine);
       if (!turns.length && !words.length && !lines.length) {
-        dialogue.push(chinese(index === 0 ? '这节课暂无英语练习。' : '这节课暂无粤语练习。'));
+        dialogue.push(chinese(language === 0 ? '这节课暂无英语练习。' : '这节课暂无粤语练习。'));
       }
       showSection(demo, dialogue);
       const entries = [];
       for (let i = 0; i < lines.length; i += 2) {
-        const entry = element('p', lines[i]);
+        const entry = element('p', '');
+        entry.append(phrase(lines[i]));
         if (lines[i + 1]) entry.append(chinese(lines[i + 1], 'tip'));
         entries.push(entry);
       }
@@ -178,7 +228,8 @@
       activeRequest?.abort();
       activeRequest = new AbortController();
       const { signal } = activeRequest;
-      const number = Number(location.hash.slice(1));
+      const target = location.hash.slice(1);
+      const number = dates.indexOf(target) + 1 || Number(target);
       currentDay = Number.isInteger(number) && number >= 1 && number <= dates.length ? number : dates.length;
       const day = dates[currentDay - 1];
       date.dateTime = day;
@@ -187,7 +238,7 @@
       next.disabled = currentDay === dates.length;
       lesson = null;
       scenario.textContent = '正在读取练习…';
-      vocabulary.hidden = demo.hidden = notes.hidden = true;
+      pronunciation.hidden = vocabulary.hidden = demo.hidden = notes.hidden = true;
       try {
         const lines = await readLines(day, signal);
         if (signal.aborted) return;
@@ -196,7 +247,7 @@
           ...lesson.Scene[0].map(line => element('p', line)),
           ...lesson.Roles[0].map(dialogueLine)
         );
-        showLanguage(language);
+        showLanguage();
       } catch (error) {
         if (!signal.aborted) scenario.textContent = '练习加载失败。' + error.message;
       }
@@ -218,9 +269,16 @@
       }
     }
 
-    flags.forEach((flag, i) => flag.addEventListener('click', () => showLanguage(i)));
-    previous.addEventListener('click', () => { location.hash = String(currentDay - 1); });
-    next.addEventListener('click', () => { location.hash = String(currentDay + 1); });
+    flags.forEach((flag, i) => flag.addEventListener('click', () => {
+      const url = new URL(location.href);
+      if (i === 1) url.searchParams.set('lang', 'yue');
+      else url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+      showLanguage();
+    }));
+    jyutping.addEventListener('change', showLanguage);
+    previous.addEventListener('click', () => { location.hash = dates[currentDay - 2]; });
+    next.addEventListener('click', () => { location.hash = dates[currentDay]; });
     start();
   </script>
 </body>

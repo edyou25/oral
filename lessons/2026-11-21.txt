@@ -44,44 +44,44 @@ We have a slot at four. Does that work for you?
 slot 指可以预约的时段。确认时间合适，可以回答 Four works for me.
 
 【Vocabulary】
-管理處 — 物业管理处
-冷氣機 — 空调
-尋晚 — 昨天晚上
-去水喉 — 排水管
-搵人上嚟睇吓 — 找人上来看看
-朝早 — 早上
-得唔得閒 — 有没有空
-另外收錢 — 另外收费
+管理處 | gun2 lei5 cyu3 — 物业管理处
+冷氣機 | laang5 hei3 gei1 — 空调
+尋晚 | cam4 maan5 — 昨天晚上
+去水喉 | heoi3 seoi2 hau4 — 排水管
+搵人上嚟睇吓 | wan2 jan4 soeng5 lai4 tai2 haa5 — 找人上来看看
+朝早 | ziu1 zou2 — 早上
+得唔得閒 | dak1 m4 dak1 haan4 — 有没有空
+另外收錢 | ling6 ngoi6 sau1 cin2 — 另外收费
 
 【Demo】
-喂，你好，請問係咪管理處呀？
-係呀，有咩可以幫到你？
-我部冷氣機漏水呀，可唔可以搵人上嚟睇吓？
-可以呀，幾時開始漏㗎？
-尋晚開始㗎。
-可能條去水喉有問題。你星期三朝早方唔方便呀？
-嗰朝我要開組會，下晝三點之後我就喺屋企。
-我哋四點仲有個空檔，你嗰陣得唔得閒呀？
-四點得呀。請問要幾多錢呀？
-上門維修收五百蚊，如果要換去水喉就要另外收錢。
-冇問題，星期三見。
-到時見。
+喂，你好，請問係咪管理處呀？ | wai3 nei5 hou2 ceng2 man6 hai6 mai6 gun2 lei5 cyu3 aa3
+係呀，有咩可以幫到你？ | hai6 aa3 jau5 me1 ho2 ji5 bong1 dou2 nei5
+我部冷氣機漏水呀，可唔可以搵人上嚟睇吓？ | ngo5 bou6 laang5 hei3 gei1 lau6 seoi2 aa3 ho2 m4 ho2 ji5 wan2 jan4 soeng5 lai4 tai2 haa5
+可以呀，幾時開始漏㗎？ | ho2 ji5 aa3 gei2 si4 hoi1 ci2 lau6 gaa3
+尋晚開始㗎。 | cam4 maan5 hoi1 ci2 gaa3
+可能條去水喉有問題。你星期三朝早方唔方便呀？ | ho2 nang4 tiu4 heoi3 seoi2 hau4 jau5 man6 tai4 nei5 sing1 kei4 saam1 ziu1 zou2 fong1 m4 fong1 bin6 aa3
+嗰朝我要開組會，下晝三點之後我就喺屋企。 | go2 ziu1 ngo5 jiu3 hoi1 zou2 wui2 haa6 zau3 saam1 dim2 zi1 hau6 ngo5 zau6 hai2 uk1 kei2
+我哋四點仲有個空檔，你嗰陣得唔得閒呀？ | ngo5 dei6 sei3 dim2 zung6 jau5 go3 hung1 dong3 nei5 go2 zan6 dak1 m4 dak1 haan4 aa3
+四點得呀。請問要幾多錢呀？ | sei3 dim2 dak1 aa3 ceng2 man6 jiu3 gei2 do1 cin2 aa3
+上門維修收五百蚊，如果要換去水喉就要另外收錢。 | soeng5 mun2 wai4 sau1 sau1 ng5 baak3 man1 jyu4 gwo2 jiu3 wun6 heoi3 seoi2 hau4 zau6 jiu3 ling6 ngoi6 sau1 cin2
+冇問題，星期三見。 | mou5 man6 tai4 sing1 kei4 saam1 gin3
+到時見。 | dou3 si4 gin3
 
 【Notes】
-請問係咪管理處呀？
+請問係咪管理處呀？ | ceng2 man6 hai6 mai6 gun2 lei5 cyu3 aa3
 打电话时用「係咪」确认对方身份，相当于“是不是”。
 
-我部冷氣機漏水呀。
+我部冷氣機漏水呀。 | ngo5 bou6 laang5 hei3 gei1 lau6 seoi2 aa3
 「部」是机器常用的量词。「我部冷氣機」就是“我的空调”，口语里可以省去「嘅」。
 
-可唔可以搵人上嚟睇吓？
+可唔可以搵人上嚟睇吓？ | ho2 m4 ho2 ji5 wan2 jan4 soeng5 lai4 tai2 haa5
 「搵人」是找人。「上嚟」表示到说话人所在的地方来，「睇吓」是看看。
 
-尋晚開始㗎。
+尋晚開始㗎。 | cam4 maan5 hoi1 ci2 gaa3
 「尋晚」是昨晚。回答「幾時開始」时，可以直接说时间，再接「開始㗎」。
 
-你嗰陣得唔得閒呀？
+你嗰陣得唔得閒呀？ | nei5 go2 zan6 dak1 m4 dak1 haan4 aa3
 「嗰陣」指刚提到的那个时间。这里是在问“你四点有没有空”。
 
-上門維修收五百蚊。
+上門維修收五百蚊。 | soeng5 mun2 wai4 sau1 sau1 ng5 baak3 man1
 香港口语里说价格常用「蚊」，「五百蚊」就是五百港币。
