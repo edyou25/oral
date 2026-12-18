@@ -1,87 +1,95 @@
 【Scene】
-中午 12:30 到 14:00、傍晚 17:30 到 19:00 会比较吵。你想中午去维港海旁跑步，下午 17:00 做力量训练。和朋友商量怎么安排。
+早上出门去学校，你在楼下大堂碰到熟悉的物业工作人员。对方以为你要去上班，你们顺势聊起你怎么从程序员变回了学生。
 
 【Roles】
-你。告诉朋友什么时候会吵，以及你打算几点跑步和练力量。
-朋友。问清楚时间，帮对方想想训练后可以去哪儿。
+物业工作人员。跟住户打个招呼，聊聊对方以前的工作，问问毕业后有什么打算。
+你。在香港理工大学（PolyU）读博。以前做了两年程序员，有点做腻了，想换座城市，重新当学生。毕业后做什么还没想好。
 
 【Vocabulary】
-noisy — 吵闹的
-at noon — 中午十二点
-go for a run — 去跑步
-along Victoria Harbour — 沿着维港海旁
-lift weights — 举重，做力量训练
-build muscle — 增肌
-somewhere quiet — 安静的地方
+Off to work? — 去上班呀？
+head to campus — 去学校
+a PhD student at PolyU — 香港理工大学的博士生
+work as a programmer — 做程序员
+go back to school — 回学校读书
+get tired of programming — 写代码写腻了
+want a change — 想换换环境
+be a student again — 重新当学生
+take it one step at a time — 一步一步来
 
 【Demo】
-Hey, Shuyue, you know what?
-What?
-My office gets really noisy from 12:30 to 2 in the afternoon, and again from 5:30 to 7 in the evening.
-That sounds rough. What time are you going for your run and hitting the gym?
-I'll go for a run along Victoria Harbour at noon. Then I'll lift weights at the gym at 5.
-Sounds good. Want to go somewhere quiet after the gym, like the park?
+Morning! Off to work?
+Morning! I'm heading to campus, actually. I'm a PhD student at PolyU.
+Oh, I thought you were working!
+I was. I worked as a programmer for two years.
+Was going back to school always the plan?
+Not really. I was getting a bit tired of programming. I just wanted a change.
+So that's what brought you to Hong Kong?
+Yeah. I liked the idea of living in a new city and being a student again.
+Any plans for after you graduate?
+Nothing definite yet. I'm just taking it one step at a time.
+Well, have a good day at work… I mean, at school!
+Thanks! See you later.
 
 【Notes】
-I'll go for a run along Victoria Harbour at noon.
-along 表示“沿着”，适合描述跑步路线；at noon 指中午十二点。
+Morning! Off to work?
+早上碰见熟人，一句 Off to work? 就像随口问“上班去呀？”完整的问法是 Are you off to work?
 
-Then I'll lift weights at the gym at 5.
-lift weights 表示“举重、做力量训练”。结合前文，at 5 指下午五点。
+I'm a PhD student at PolyU.
+介绍自己时，a PhD student 说明你在读博，at PolyU 交代学校。也可以说 I'm doing a PhD at PolyU.
 
-Sounds good. Want to go somewhere quiet after the gym, like the park?
-somewhere quiet 表示“安静的地方”；口语中可以用 Want to ...? 来邀请朋友。
+I worked as a programmer for two years.
+用 worked as 介绍过去的职业，后面加 for two years 说明做了多久。
 
-Just so you know, …
-跟你说一声……
+Not really. I was getting a bit tired of programming. I just wanted a change.
+对方问你是不是早就打算回学校，用 Not really 委婉地说“其实也没有”。I was getting a bit tired of programming 表示写代码渐渐有点腻了。
 
-Guess what?
-你猜怎么着？
+I liked the idea of living in a new city and being a student again.
+用 I liked the idea of ... 说当时什么吸引了你。living in a new city 说的是换个城市生活，being a student again 则点出身份的变化。
 
-By the way, …
-对了，……
-
-How's your day going?
-你今天过得怎么样？
-
-I had a pretty busy day.
-我今天挺忙的。
+Nothing definite yet. I'm just taking it one step at a time.
+别人问起毕业后的打算，可以先说“还没定下来”，再补一句“先一步一步来”。
 
 【Vocabulary】
-嘈 | cou4 — 吵闹
-下晝五點 | haa6 zau3 ng5 dim2 — 下午五点
-諗住去跑步 | nam2 zyu6 heoi3 paau2 bou6 — 打算去跑步
-沿住維港海旁 | jyun4 zyu6 wai4 gong2 hoi2 pong4 — 沿着维港海边
-健身室 | gin6 san1 sat1 — 健身房
-舉鐵 | geoi2 tit3 — 举重，做力量训练
-搵個靜啲嘅地方 | wan2 go3 zing6 di1 ge3 dei6 fong1 — 找个安静一点的地方
+返工 | faan1 gung1 — 上班
+返學 | faan1 hok6 — 上学
+理大 | lei5 daai6 — 香港理工大学（PolyU）
+讀緊博士 | duk6 gan2 bok3 si6 — 正在读博
+程式員 | cing4 sik1 jyun4 — 程序员
+做做吓有啲厭 | zou6 zou6 haa5 jau5 di1 jim3 — 做着做着有点腻了
+轉吓環境 | zyun3 haa5 waan4 ging2 — 换换环境
+做返學生 | zou6 faan1 hok6 saang1 — 重新当学生
+未諗定 | mei6 nam2 ding6 — 还没想好
+見步行步 | gin3 bou6 haang4 bou6 — 走一步看一步
 
 【Demo】
-喂，Shuyue，你知唔知呀？ | wai3 nei5 zi1 m4 zi1 aa3
-咩事呀？ | me1 si6 aa3
-我哋公司中午十二點半到兩點好嘈，傍晚五點半到七點又係咁。 | ngo5 dei6 gung1 si1 zung1 ng5 sap6 ji6 dim2 bun3 dou3 loeng5 dim2 hou2 cou4 pong4 maan5 ng5 dim2 bun3 dou3 cat1 dim2 jau6 hai6 gam2
-咁都幾煩喎。你諗住幾點去跑步，幾點去健身室呀？ | gam2 dou1 gei2 faan4 wo3 nei5 nam2 zyu6 gei2 dim2 heoi3 paau2 bou6 gei2 dim2 heoi3 gin6 san1 sat1 aa3
-我中午十二點沿住維港海旁跑步，下晝五點再去健身室舉鐵。 | ngo5 zung1 ng5 sap6 ji6 dim2 jyun4 zyu6 wai4 gong2 hoi2 pong4 paau2 bou6 haa6 zau3 ng5 dim2 zoi3 heoi3 gin6 san1 sat1 geoi2 tit3
-好呀。做完運動不如搵個靜啲嘅地方坐吓？去公園好唔好？ | hou2 aa3 zou6 jyun4 wan6 dung6 bat1 jyu4 wan2 go3 zing6 di1 ge3 dei6 fong1 zo6 haa5 heoi3 gung1 jyun2 hou2 m4 hou2
+早晨，返工呀？ | zou2 san4 faan1 gung1 aa3
+早晨！我返學呀，我喺理大讀緊博士。 | zou2 san4 ngo5 faan1 hok6 aa3 ngo5 hai2 lei5 daai6 duk6 gan2 bok3 si6
+我仲以為你返緊工添！ | ngo5 zung6 ji5 wai4 nei5 faan1 gan2 gung1 tim1
+我之前係有返工㗎，做咗兩年程式員。 | ngo5 zi1 cin4 hai6 jau5 faan1 gung1 gaa3 zou6 zo2 loeng5 nin4 cing4 sik1 jyun4
+你一早就諗住返去讀書㗎？ | nei5 jat1 zou2 zau6 nam2 zyu6 faan1 heoi3 duk6 syu1 gaa3
+冇呀，嗰陣做做吓有啲厭，咪想轉吓環境囉。 | mou5 aa3 go2 zan6 zou6 zou6 haa5 jau5 di1 jim3 mai6 soeng2 zyun3 haa5 waan4 ging2 lo1
+所以你就嚟咗香港？ | so2 ji5 nei5 zau6 lai4 zo2 hoeng1 gong2
+係呀，想試吓喺第二個城市生活，做返學生囉。 | hai6 aa3 soeng2 si3 haa5 hai2 dai6 ji6 go3 sing4 si5 sang1 wut6 zou6 faan1 hok6 saang1 lo1
+咁你讀完有咩打算呀？ | gam2 nei5 duk6 jyun4 jau5 me1 daa2 syun3 aa3
+暫時未諗定呀，見步行步囉。 | zaam6 si4 mei6 nam2 ding6 aa3 gin3 bou6 haang4 bou6 lo1
+好喇，唔阻你返工……啊，係返學先啱！ | hou2 laa3 m4 zo2 nei5 faan1 gung1 aa3 hai6 faan1 hok6 sin1 ngaam1
+哈哈，晏啲見！ | haa1 haa1 aan3 di1 gin3
 
 【Notes】
-喂，Shuyue，你知唔知呀？ | wai3 nei5 zi1 m4 zi1 aa3
-「知唔知」相当于“知不知道”。这样开场可以引起朋友的好奇，对方常接「咩事呀？」。
+早晨，返工呀？ | zou2 san4 faan1 gung1 aa3
+大堂里碰见熟人，问一句「返工呀」就能打招呼。对方猜错了，你可以笑着接「我返學呀」。
 
-傍晚五點半到七點又係咁。 | pong4 maan5 ng5 dim2 bun3 dou3 cat1 dim2 jau6 hai6 gam2
-「又係咁」是“也是这样”。前面已经说过很吵，第二个时段就不用重复「好嘈」。
+我喺理大讀緊博士。 | ngo5 hai2 lei5 daai6 duk6 gan2 bok3 si6
+「喺理大」说的是在哪所学校。「緊」放在动词后面，「讀緊博士」就是正在读博。
 
-你諗住幾點去跑步？ | nei5 nam2 zyu6 gei2 dim2 heoi3 paau2 bou6
-「諗住」表示“打算”。问朋友的计划时，可以用「你諗住幾點去……？」。
+做咗兩年程式員。 | zou6 zo2 loeng5 nin4 cing4 sik1 jyun4
+「做咗」后面先说时长「兩年」，再说职业「程式員」。整句就是“做了两年程序员”。
 
-我中午十二點沿住維港海旁跑步。 | ngo5 zung1 ng5 sap6 ji6 dim2 jyun4 zyu6 wai4 gong2 hoi2 pong4 paau2 bou6
-「沿住」表示“沿着”，后面接跑步的路线。「海旁」在香港常指海边一带。
+做做吓有啲厭，咪想轉吓環境囉。 | zou6 zou6 haa5 jau5 di1 jim3 mai6 soeng2 zyun3 haa5 waan4 ging2 lo1
+「做做吓」是“做着做着”。后面用「咪……囉」顺着前面的原因，带出“所以就想换换环境”。
 
-下晝五點再去健身室舉鐵。 | haa6 zau3 ng5 dim2 zoi3 heoi3 gin6 san1 sat1 geoi2 tit3
-「下晝」是下午。「再去」把练力量安排在跑步之后。
+想試吓喺第二個城市生活，做返學生囉。 | soeng2 si3 haa5 hai2 dai6 ji6 go3 sing4 si5 sang1 wut6 zou6 faan1 hok6 saang1 lo1
+这里的「第二個城市」指另一座城市。「做返」里的「返」有“重新”的意思，从上班族变回学生就可以说「做返學生」。
 
-做完運動不如搵個靜啲嘅地方坐吓？ | zou6 jyun4 wan6 dung6 bat1 jyu4 wan2 go3 zing6 di1 ge3 dei6 fong1 zo6 haa5
-「不如」用来提议，「坐吓」是“坐一会儿”。用在这里，语气很轻松。
-
-去公園好唔好？ | heoi3 gung1 jyun2 hou2 m4 hou2
-在建议后加「好唔好」来征求意见，意思是“去公园好不好”。
+暫時未諗定呀，見步行步囉。 | zaam6 si4 mei6 nam2 ding6 aa3 gin3 bou6 haang4 bou6 lo1
+「未諗定」是还没拿定主意。想表达“目前没有明确的计划，先走一步看一步”，就可以这样回答。
