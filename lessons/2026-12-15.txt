@@ -1,0 +1,89 @@
+【Scene】
+QR511 有一整排电脑上不了网。你发现路由器上的指示灯一盏都没亮，便去找 Jackie 帮忙。
+
+【Roles】
+你。告诉 Jackie 哪些电脑上不了网、路由器的灯是什么状态。确认网络恢复后向他道谢。
+Jackie。问清楚是不是只有那一排受影响，过去查看。处理好后，请对方打开网页试试。
+
+【Vocabulary】
+give me a hand — 帮我个忙
+a whole row of computers — 一整排电脑
+get online — 连上网
+the lights on the router — 路由器上的指示灯
+take a look — 看一下
+open a web page — 打开一个网页
+back online — 重新连上网
+Thanks for sorting that out. — 谢谢你帮忙解决这个问题。
+
+【Demo】
+Hey Jackie, could you give me a hand?
+Sure. What's up?
+A whole row of computers in QR511 can't get online.
+Is it just that row?
+Yeah, the others are fine. I noticed that none of the lights on the router are on.
+OK, I'll come and take a look.
+Thanks. I'll show you which row it is.
+Could you try opening a web page now?
+It's working! We're back online. Thanks for sorting that out, Jackie.
+No worries!
+
+【Notes】
+Hey Jackie, could you give me a hand?
+找熟人帮忙，可以先叫对方的名字，再用 could you give me a hand? 礼貌地开口。
+
+A whole row of computers in QR511 can't get online.
+a whole row 强调一整排。说房间号时，QR511 可以读作 Q R five one one。
+
+Is it just that row?
+这里的 just 是“只有”。如果其他电脑都正常，可以回答 Yeah, the others are fine.
+
+I noticed that none of the lights on the router are on.
+第一个 on 说的是灯装在路由器上，最后的 on 表示灯亮着。用 none 表达“一盏都没亮”。
+
+We're back online.
+网络恢复后，用 back online 表示“又能上网了”。如果还是连不上，可以说 I still can't get online.
+
+Thanks for sorting that out, Jackie.
+sort something out 表示把问题解决好。事情办妥后，用这句感谢 Jackie 帮你解决了问题。
+
+【Vocabulary】
+幫我睇吓 | bong1 ngo5 tai2 haa5 — 帮我看一下
+成排電腦 | seng4 paai4 din6 nou5 — 一整排电脑
+上唔到網 | soeng5 m4 dou2 mong5 — 上不了网
+淨係 | zing6 hai6 — 只有
+路由器 | lou6 jau4 hei3 — 路由器
+一盞都冇着 | jat1 zaan2 dou1 mou5 zoek6 — 一盏都没亮
+開個網頁 | hoi1 go3 mong5 jip6 — 打开一个网页
+上得返網 | soeng5 dak1 faan1 mong5 — 又能上网了
+唔該晒你幫手 | m4 goi1 saai3 nei5 bong1 sau2 — 非常感谢你帮忙
+
+【Demo】
+Jackie，唔該，得唔得閒幫我睇吓？ | m4 goi1 dak1 m4 dak1 haan4 bong1 ngo5 tai2 haa5
+得呀，咩事呀？ | dak1 aa3 me1 si6 aa3
+QR511 有成排電腦都上唔到網呀。 | jau5 seng4 paai4 din6 nou5 dou1 soeng5 m4 dou2 mong5 aa3
+淨係嗰排有問題？ | zing6 hai6 go2 paai4 jau5 man6 tai4
+係呀，其他嗰啲冇事。我見個路由器啲燈一盞都冇着。 | hai6 aa3 kei4 taa1 go2 di1 mou5 si6 ngo5 gin3 go3 lou6 jau4 hei3 di1 dang1 jat1 zaan2 dou1 mou5 zoek6
+好，等我過去睇吓。 | hou2 dang2 ngo5 gwo3 heoi3 tai2 haa5
+唔該，我指畀你睇係邊排。 | m4 goi1 ngo5 zi2 bei2 nei5 tai2 hai6 bin1 paai4
+你而家試吓開個網頁吖。 | nei5 ji4 gaa1 si3 haa5 hoi1 go3 mong5 jip6 aa1
+得喇，上得返網喇！Jackie，唔該晒你幫手呀！ | dak1 laa3 soeng5 dak1 faan1 mong5 laa3 m4 goi1 saai3 nei5 bong1 sau2 aa3
+唔使客氣！ | m4 sai2 haak3 hei3
+
+【Notes】
+Jackie，唔該，得唔得閒幫我睇吓？ | m4 goi1 dak1 m4 dak1 haan4 bong1 ngo5 tai2 haa5
+「得唔得閒」是问对方有没有空，接上「幫我睇吓」就能礼貌地请人过来看一下。
+
+QR511 有成排電腦都上唔到網呀。 | jau5 seng4 paai4 din6 nou5 dou1 soeng5 m4 dou2 mong5 aa3
+「成排」是一整排。「上唔到網」表示连不上网。房间号可以先念英文字母 Q、R，再逐个念「五一一」。
+
+淨係嗰排有問題？ | zing6 hai6 go2 paai4 jau5 man6 tai4
+「淨係」是“只有”。如果其他电脑没问题，可以接一句「其他嗰啲冇事」。
+
+我見個路由器啲燈一盞都冇着。 | ngo5 gin3 go3 lou6 jau4 hei3 di1 dang1 jat1 zaan2 dou1 mou5 zoek6
+「着」在这里指灯亮起来。「一盞都冇着」强调一盏灯都没亮。用「我見」说出自己看到的情况。
+
+得喇，上得返網喇！ | dak1 laa3 soeng5 dak1 faan1 mong5 laa3
+把「上唔到網」和「上得返網」连起来练。「返」表示恢复到之前的状态。
+
+Jackie，唔該晒你幫手呀！ | m4 goi1 saai3 nei5 bong1 sau2 aa3
+开口请人帮忙时说「唔該」，办妥后说「唔該晒你幫手」向对方道谢。「唔使客氣」就是“不用客气”。

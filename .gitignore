@@ -1,2 +1,4 @@
 /.openai-api-key
 __pycache__/
+/.venv/
+/audio/*/tmp*/

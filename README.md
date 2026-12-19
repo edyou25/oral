@@ -4,11 +4,18 @@ Run `python3 -m http.server --bind 127.0.0.1` in the project directory and open 
 
 The latest lesson opens in English. Choose 🇬🇧 English or 🇭🇰 Cantonese to switch the vocabulary, dialogue and notes together. The scene, roles and explanations stay in Chinese. Cantonese shows Jyutping above each character by default. Clear **Show Jyutping** to hide the readings.
 
-Use the date arrows to move between lessons without switching languages. Share a date with `#2026-12-16` for English or `?lang=yue#2026-12-16` for Cantonese. The older `#1` link still opens the first lesson.
+Use the date arrows to move between lessons without switching languages. Share a date with [`#2026-12-15`](https://edyou25.github.io/oral/#2026-12-15) for English or [`?lang=yue#2026-12-15`](https://edyou25.github.io/oral/?lang=yue#2026-12-15) for Cantonese. The older `#1` link still opens the first lesson.
 
-## Voice preview
+## Listen and repeat
 
-Open the [voice preview](https://edyou25.github.io/oral/voices/) or [run it locally](http://127.0.0.1:8000/voices/). Choose a voice for each speaker, tap a line to replay it, or select **Play both**. The preview uses short MP3s generated in advance with [edge-tts](https://github.com/rany2/edge-tts). Playback sends no text to a speech service.
+Tap a vocabulary item, dialogue line or example in Notes to listen. Tap it again to stop. **Play dialogue** plays both parts in order. The page preloads MP3s for just the current date and language. Changing either stops playback. Once loaded, the clips can replay without a network connection.
+
+| Language | Speaker A | Speaker B |
+| --- | --- | --- |
+| English (UK) | Hollie | Oliver |
+| Cantonese (Hong Kong) | HiuMaan | WanLung |
+
+The [voice preview](https://edyou25.github.io/oral/voices/) also lets you compare the samples. Choices on that page only affect the preview.
 
 ## Add a lesson
 
@@ -50,3 +57,18 @@ How about a run at noon?
 Write each vocabulary entry as `term — Chinese meaning`. Put one turn per line in the dialogue. The page alternates A and B automatically. Each note has two lines, an example in the practice language followed by its Chinese explanation.
 
 Append ` | ` and [Jyutping](https://lshk.org/jyutping-scheme/) to Cantonese terms, dialogue turns and note examples. Place the Chinese meaning after the reading. Use one space-separated syllable per Han character and a final tone digit from 1 to 6. Skip punctuation, numerals written as digits and English names. When a reading is absent, malformed or misaligned, the original text still appears.
+
+## Generate audio after editing lessons
+
+Only the generator needs Python dependencies. It uses [edge-tts](https://github.com/rany2/edge-tts) to send the spoken terms, turns and note examples to Microsoft Edge's online speech service. The scene, roles, translations, explanations and Jyutping stay out of speech requests. Playback on the site uses static files.
+
+Run these commands from the repository root with Python 3.11 or later.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r tools/requirements-audio.txt
+.venv/bin/python tools/generate_audio.py
+python3 tools/generate_audio.py --check
+```
+
+The generator reuses clips with the same voice, speed and spoken text. If a request fails, run the command again to resume. Commit the new MP3s and `audio/index.json` with your lesson changes. The offline `--check` command verifies that the index matches the lessons and every required clip exists.

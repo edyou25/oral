@@ -8,9 +8,9 @@
     body { margin: 0; color: #222b30; background: #fff; font: 1rem/1.65 system-ui, sans-serif; }
     main { max-width: 65rem; margin: 0 auto 3rem; padding-inline: clamp(1rem, 4vw, 3rem); }
     header, nav, #languages { display: flex; align-items: center; gap: .35rem; }
-    header { position: sticky; top: 0; flex-wrap: wrap; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #dce3e3; background: #fff; }
+    header { position: sticky; top: 0; z-index: 1; flex-wrap: wrap; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #dce3e3; background: #fff; }
     time { font-variant-numeric: tabular-nums; font-weight: 600; }
-    button { min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: .5rem; color: #4c565b; background: none; font: inherit; cursor: pointer; }
+    button { min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: .5rem; color: #4c565b; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: #11695e18; }
     button:hover:not(:disabled) { background: #f2f5f5; }
     button:focus-visible { outline: 2px solid #11695e; outline-offset: 1px; }
     button:disabled { color: #bcc4c6; cursor: default; }
@@ -36,7 +36,21 @@
     p:last-child { margin-bottom: 0; }
     .line { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: baseline; }
     .speaker { color: #11695e; font-weight: 650; }
+    .demo-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: .65rem; }
+    .demo-heading h2 { margin: 0; }
+    #play-all { min-height: 2.15rem; background: #e3f3ef; color: #075c52; font: 600 .85rem system-ui, sans-serif; }
+    .listen { max-width: 100%; min-height: 1.9rem; padding: 0 .25rem 0 1.1rem; text-align: left; text-wrap: pretty; vertical-align: baseline; color: inherit; user-select: text; }
+    #play-all::before, .listen > span::before { display: inline-block; content: ""; width: .5rem; height: .6rem; background: #087466; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    #play-all::before { margin-right: .45rem; }
+    .listen > span::before { margin: 0 .35rem 0 -.85rem; vertical-align: .05em; }
+    .listen[aria-pressed="true"], .listen[aria-pressed="true"]:hover { background: #e3f3ef; color: #075c52; }
+    #play-all[aria-pressed="true"]::before, .listen[aria-pressed="true"] > span::before { clip-path: inset(.05rem 0); }
+    #audio-status:empty { display: none; }
+    #audio-status { width: 100%; color: #963d1c; font-size: .9rem; }
+    #audio-status button { min-height: 2rem; color: #075c52; text-decoration: underline; }
+    #demo .line { margin-bottom: .45rem; }
     #vocabulary p { margin-bottom: .25rem; }
+    #vocabulary [lang="zh-Hans"] { display: inline-block; }
     .tip { display: block; color: #536166; font-size: .93rem; }
     aside p { margin-bottom: 1rem; }
     @media (max-width: 51rem) {
@@ -78,6 +92,7 @@
         <button type="button" data-lang="en" aria-pressed="true" aria-label="English"><span aria-hidden="true">🇬🇧</span> English</button>
         <button type="button" data-lang="yue-Hant-HK" aria-pressed="false" aria-label="Cantonese"><span aria-hidden="true">🇭🇰</span> Cantonese</button>
       </div>
+      <div id="audio-status" role="status"></div>
     </header>
     <div id="pronunciation" hidden>
       <label><input type="checkbox" id="jyutping" checked>Show Jyutping</label>
@@ -114,7 +129,7 @@
 
     async function readLines(name, signal) {
       // Use a new cache key when the lesson format changes, including for the date index.
-      const path = 'lessons/' + name + '.txt?v=jyutping-1';
+      const path = 'lessons/' + name + '.txt?v=audio-1';
       const response = await fetch(path, { signal, cache: 'no-cache' });
       if (!response.ok) throw new Error('Could not read ' + path + '.');
       return (await response.text()).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
@@ -166,12 +181,15 @@
     function phrase(line) {
       if (language !== 1 || !line.includes(' | ')) return element('span', line);
       const [text, reading] = line.split(' | ');
+      const words = element('span', text);
+      words.dataset.line = line;
       const syllables = reading.trim().split(/\s+/);
       const han = /\p{Script=Han}/u;
       if (!jyutping.checked || syllables.length !== Array.from(text).filter(ch => han.test(ch)).length ||
-          !syllables.every(s => /^[a-z]+[1-6]$/.test(s))) return element('span', text);
+          !syllables.every(s => /^[a-z]+[1-6]$/.test(s))) return words;
 
-      const words = element('span', '', 'annotated');
+      words.textContent = '';
+      words.className = 'annotated';
       let index = 0;
       for (const ch of text) {
         if (!han.test(ch)) {
@@ -189,9 +207,135 @@
       return words;
     }
 
-    function dialogueLine(line, index) {
+    const player = new Audio();
+    const audioStatus = document.getElementById('audio-status');
+    const clips = new Map();
+    let catalog;
+    let preload = new AbortController();
+    let active;
+    let sequence;
+    let timer;
+
+    async function loadCatalog() {
+      audioStatus.replaceChildren();
+      try {
+        const response = await fetch('audio/index.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error();
+        catalog = await response.json();
+        if (!catalog?.en || !catalog?.yue) throw new Error();
+      } catch {
+        catalog = null;
+        const retry = element('button', 'Retry audio');
+        retry.type = 'button';
+        retry.addEventListener('click', loadCatalog);
+        audioStatus.replaceChildren('Audio unavailable.', retry);
+        return;
+      }
+      if (lesson) showLanguage();
+    }
+
+    function stopAudio() {
+      clearTimeout(timer);
+      player.onended = null;
+      player.onerror = null;
+      player.pause();
+      active?.setAttribute('aria-pressed', 'false');
+      if (sequence) {
+        sequence.textContent = 'Play dialogue';
+        sequence.setAttribute('aria-pressed', 'false');
+      }
+      active = sequence = null;
+      if (catalog) audioStatus.textContent = '';
+    }
+
+    function clearAudio() {
+      stopAudio();
+      if (player.hasAttribute('src')) {
+        player.removeAttribute('src');
+        player.load();
+      }
+      preload.abort();
+      preload = new AbortController();
+      for (const url of clips.values()) if (url) URL.revokeObjectURL(url);
+      clips.clear();
+    }
+
+    // Keep just the current language and date in memory. A cold tap can use the MP3 directly.
+    async function warmClip(src) {
+      if (clips.has(src)) return;
+      const { signal } = preload;
+      clips.set(src, null);
+      try {
+        const response = await fetch(src, { signal });
+        if (!response.ok) throw new Error();
+        const blob = await response.blob();
+        if (!signal.aborted) clips.set(src, URL.createObjectURL(blob));
+      } catch {
+        if (!signal.aborted) clips.delete(src);
+      }
+    }
+
+    function toggleAudio(button, turns = [button]) {
+      const stopping = button === active || button === sequence;
+      stopAudio();
+      if (stopping) return;
+      if (button !== turns[0]) {
+        sequence = button;
+        sequence.textContent = 'Stop';
+        sequence.setAttribute('aria-pressed', 'true');
+      }
+      function play(index) {
+        active?.setAttribute('aria-pressed', 'false');
+        const turn = turns[index];
+        active = turn;
+        turn.setAttribute('aria-pressed', 'true');
+        const src = turn.dataset.src;
+        player.src = clips.get(src) || src;
+        player.onended = () => {
+          if (index + 1 < turns.length) timer = setTimeout(() => play(index + 1), 230);
+          else stopAudio();
+        };
+        function failed() {
+          if (turn !== active) return;
+          stopAudio();
+          audioStatus.textContent = 'Could not play this clip. Tap the line to try again.';
+        }
+        player.onerror = failed;
+        player.play().catch(error => {
+          if (error.name !== 'AbortError') failed();
+        });
+      }
+      play(0);
+    }
+
+    function playable(line, speaker) {
+      const words = phrase(line);
+      const lang = language ? 'yue' : 'en';
+      const voices = catalog?.[lang];
+      if (!voices) return words;
+      const text = line.split(' | ')[0];
+      if (!speaker) {
+        const match = lesson.Demo[language]?.findIndex(turn => turn.split(' | ')[0].includes(text));
+        speaker = match % 2 === 1 ? 'B' : 'A';
+      }
+      const id = voices[speaker]?.[text];
+      if (typeof id !== 'string') return words;
+      const button = element('button', '', 'listen');
+      button.type = 'button';
+      button.title = 'Play or stop audio';
+      button.setAttribute('aria-label', text);
+      button.setAttribute('aria-pressed', 'false');
+      button.dataset.src = 'audio/' + lang + '/' + id + '.mp3';
+      button.append(words);
+      button.addEventListener('click', () => toggleAudio(button));
+      warmClip(button.dataset.src);
+      return button;
+    }
+
+    function dialogueLine(line, index, withAudio) {
       const turn = element('p', '', 'line');
-      turn.append(element('span', index % 2 ? 'B' : 'A', 'speaker'), phrase(line));
+      const speaker = index % 2 ? 'B' : 'A';
+      turn.append(element('span', speaker, 'speaker'), withAudio ? playable(line, speaker) : element('span', line));
       return turn;
     }
 
@@ -201,10 +345,26 @@
       container.lang = flags[language].dataset.lang;
       container.hidden = !rows.length;
       container.replaceChildren(title, ...rows);
+      if (container === demo && rows.length) {
+        const turns = demo.querySelectorAll('.listen');
+        if (turns.length !== rows.length) return;
+        const heading = element('div', '', 'demo-heading');
+        heading.lang = 'en';
+        const playAll = element('button', 'Play dialogue');
+        playAll.type = 'button';
+        playAll.id = 'play-all';
+        playAll.setAttribute('aria-pressed', 'false');
+        playAll.addEventListener('click', () => toggleAudio(playAll, turns));
+        title.replaceWith(heading);
+        heading.append(title, playAll);
+      }
     }
 
     function showLanguage() {
-      language = new URLSearchParams(location.search).get('lang') === 'yue' ? 1 : 0;
+      const selected = new URLSearchParams(location.search).get('lang') === 'yue' ? 1 : 0;
+      if (language !== selected) clearAudio();
+      else stopAudio();
+      language = selected;
       flags.forEach((flag, i) => flag.setAttribute('aria-pressed', i === language));
       if (!lesson) return;
       const words = lesson.Vocabulary[language] || [];
@@ -214,11 +374,11 @@
       showSection(vocabulary, words.map(line => {
         const [word, meaning] = line.split(/ — (.*)/);
         const row = element('p', '');
-        row.append(phrase(word));
+        row.append(playable(word));
         if (meaning) row.append(chinese(' — ' + meaning));
         return row;
       }));
-      const dialogue = turns.map(dialogueLine);
+      const dialogue = turns.map((line, i) => dialogueLine(line, i, true));
       if (!turns.length && !words.length && !lines.length) {
         const message = element('span', language === 0 ? 'No English practice for this lesson yet.' : 'No Cantonese practice for this lesson yet.');
         message.lang = 'en';
@@ -228,7 +388,7 @@
       const entries = [];
       for (let i = 0; i < lines.length; i += 2) {
         const entry = element('p', '');
-        entry.append(phrase(lines[i]));
+        entry.append(playable(lines[i]));
         if (lines[i + 1]) entry.append(chinese(lines[i + 1], 'tip'));
         entries.push(entry);
       }
@@ -236,6 +396,7 @@
     }
 
     async function showDay() {
+      clearAudio();
       activeRequest?.abort();
       activeRequest = new AbortController();
       const { signal } = activeRequest;
@@ -258,7 +419,7 @@
         scenario.lang = 'zh-Hans';
         scenario.replaceChildren(
           ...lesson.Scene[0].map(line => element('p', line)),
-          ...lesson.Roles[0].map(dialogueLine)
+          ...lesson.Roles[0].map((line, i) => dialogueLine(line, i, false))
         );
         showLanguage();
       } catch (error) {
@@ -270,6 +431,8 @@
     }
 
     async function start() {
+      // The text stays usable even if the optional audio index is slow or unavailable.
+      if (location.protocol !== 'file:') loadCatalog();
       try {
         dates = await readLines('index');
         if (!dates.length) {
@@ -292,9 +455,15 @@
       history.replaceState(null, '', url);
       showLanguage();
     }));
-    jyutping.addEventListener('change', showLanguage);
+    jyutping.addEventListener('change', () => {
+      // Only redraw the readings so the same buttons keep playing.
+      for (const words of document.querySelectorAll('#lesson [data-line]')) {
+        words.replaceWith(phrase(words.dataset.line));
+      }
+    });
     previous.addEventListener('click', () => { location.hash = dates[currentDay - 2]; });
     next.addEventListener('click', () => { location.hash = dates[currentDay]; });
+    window.addEventListener('pagehide', stopAudio);
     start();
   </script>
 </body>
